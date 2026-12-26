@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lao Kalaoke AI | ຕົວຊ່ວຍພາສາລາວ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+   :root {
+     color-scheme: dark;
+     --lao-blue: #0a2a52;
+     --lao-red: #c83b4b;
+     --gold: #e8bf62;
+     --gold-soft: rgba(232, 191, 98, .2);
+     --panel: rgba(14, 35, 64, .88);
+     --panel-raised: rgba(5, 20, 42, .62);
+     --panel-border: rgba(148, 163, 184, .2);
+   }
+
+    body {
+      font-family: 'Noto Sans Lao', 'Noto Sans', sans-serif;
+     background-color: #07080b !important;
+     background-image:
+       radial-gradient(ellipse at 10% -10%, rgba(10, 64, 124, .16), transparent 42%),
+       radial-gradient(ellipse at 92% 8%, rgba(200, 59, 75, .07), transparent 34%),
+       radial-gradient(ellipse at 50% -20%, rgba(166, 123, 40, .07), transparent 55%);
+     color: #f4f4f5;
+   }
+
+   body * {
+     color: #fff !important;
+   }
+
+   header {
+     background: rgba(5, 20, 42, .9) !important;
+     border-color: var(--gold-soft) !important;
+     backdrop-filter: blur(16px);
+   }
+
+   .bg-white {
+     background-color: var(--panel) !important;
+   }
+
+   body.bg-slate-50 {
+     background-color: #07080b !important;
+   }
+
+   [class~="bg-slate-50"]:not(body) {
+     background-color: var(--panel-raised) !important;
+   }
+
+   .bg-slate-100 {
+     background-color: rgba(10, 42, 82, .62) !important;
+   }
+
+   [class~="bg-zinc-900/80"],
+   [class~="bg-zinc-900/70"],
+   .guide-card {
+     border: 1px solid var(--panel-border) !important;
+     background: var(--panel) !important;
+     box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+   }
+
+   [class~="bg-black/20"],
+   [class~="bg-black/30"],
+   [class~="bg-black/35"],
+   [class~="bg-black/40"],
+   [class~="bg-zinc-900"],
+   [class~="bg-zinc-950"],
+   .guide-detail-card {
+     border-color: rgba(148, 163, 184, .15) !important;
+     background: var(--panel-raised) !important;
+   }
+
+   [class*="border-yellow-400/"] {
+     border-color: var(--gold-soft) !important;
+   }
+
+   [class~="bg-black/20"],
+   [class~="bg-black/30"],
+   [class~="bg-black/35"],
+   [class~="bg-black/40"],
+   [class~="bg-zinc-900"],
+   [class~="bg-zinc-950"] {
+     border-color: rgba(148, 163, 184, .15) !important;
+   }
+
+   [class~="border-slate-600"],
+   [class~="border-zinc-700"] {
+     border-color: rgba(148, 163, 184, .28) !important;
+   }
+
+   [class~="bg-yellow-400/5"] {
+     background-color: rgba(232, 191, 98, .05) !important;
+   }
+
+   [class~="bg-yellow-400/10"] {
+     background-color: rgba(232, 191, 98, .1) !important;
+   }
+
+   .bg-indigo-600 {
+     background-color: var(--gold) !important;
+     color: #07182e !important;
+   }
+
+   .bg-violet-600 {
+     background-color: var(--lao-red) !important;
+     color: #fff !important;
+   }
+
+   .bg-indigo-50,
+   .bg-violet-50 {
+     background-color: rgba(232, 191, 98, .08) !important;
+   }
+
+   .text-indigo-600,
+   .text-violet-700,
+   .text-violet-800 {
+     color: var(--gold) !important;
+   }
+
+   .text-slate-900,
+   .text-slate-800,
+   .text-slate-700 {
+     color: #f4f4f5 !important;
+   }
+
+   .text-slate-600,
+   .text-slate-500,
+   .text-slate-400,
+   [class~="text-zinc-400"],
+   [class~="text-zinc-500"],
+   [class~="text-slate-500"] {
+     color: #a8b7cc !important;
+   }
+
+   [class~="text-slate-200"],
+   [class~="text-zinc-300"] {
+     color: #d6deea !important;
+   }
+
+   [class~="border-slate-200"],
+   [class~="border-slate-100"],
+   [class~="border-slate-200/60"] {
+     border-color: rgba(232, 191, 98, .16) !important;
+   }
+
+   .bg-white.text-indigo-600 {
+     background-color: var(--gold) !important;
+     color: #07182e !important;
+   }
+
+   .bg-yellow-400 {
+     background-color: var(--gold) !important;
+     color: #07182e !important;
+   }
+
+   .text-yellow-300 {
+     color: var(--gold) !important;
+   }
+
+   textarea,
+   input {
+     background-color: rgba(5, 20, 42, .68);
+     color: #fafafa;
+   }
+
+   textarea::placeholder,
+   input::placeholder {
+     color: #fff !important;
+     opacity: .72 !important;
+   }
+
+   #brandMark {
+     border: 1px solid rgba(255, 255, 255, .24);
+     background: linear-gradient(145deg, var(--lao-red), var(--lao-blue) 56%, var(--gold));
+     color: #fff;
+     box-shadow: 0 8px 24px rgba(4, 17, 36, .35);
+   }
+
+   #brandName {
+     font-family: 'Noto Sans Lao', 'Noto Sans', sans-serif;
+     letter-spacing: .015em;
+     background: none;
+     color: #fff !important;
+     -webkit-text-fill-color: #fff;
+   }
+
+   #proNavBtn {
+     color: var(--gold) !important;
+   }
+
+   #upgradeProBtn {
+     color: #07182e !important;
+   }
+
+   .guide-card {
+     border-radius: 1rem;
+   }
+
+   .guide-detail-card {
+     border: 1px solid rgba(148, 163, 184, .15);
+   }
+
+   .guide-step-number {
+     border: 1px solid rgba(148, 163, 184, .35);
+     background: #0a2a52 !important;
+     color: #fff !important;
+   }
+
+   button:focus-visible,
+   a:focus-visible,
+   textarea:focus-visible,
+   input:focus-visible {
+     outline: 2px solid var(--gold);
+     outline-offset: 2px;
+   }
+
+   .modal-overlay {
+     position: fixed;
+     inset: 0;
+     z-index: 50;
+     display: grid;
+     place-items: center;
+     padding: 1rem;
+     overflow-y: auto;
+     background: rgba(2, 10, 23, .82);
+     backdrop-filter: blur(8px);
+   }
+
+   .modal-overlay.hidden {
+     display: none;
+   }
+
+   .modal-card {
+     width: min(100%, 38rem);
+     max-height: calc(100vh - 2rem);
+     overflow-y: auto;
+     border: 1px solid var(--panel-border);
+     border-radius: 1.25rem;
+     background: var(--panel);
+     box-shadow: 0 24px 80px rgba(0, 0, 0, .58);
+   }
+
+   .plan-option[aria-pressed="true"] {
+     border-color: var(--gold) !important;
+     background: rgba(232, 191, 98, .1) !important;
+     box-shadow: 0 0 0 1px var(--gold);
+   }
+
+   .qr-placeholder {
+     display: grid;
+     place-items: center;
+     width: 10rem;
+     height: 10rem;
+     border: 1px dashed rgba(232, 191, 98, .45);
+     border-radius: 1rem;
+     background: repeating-linear-gradient(45deg, #183251, #183251 8px, #102441 8px, #102441 16px);
+     color: var(--gold);
+     font-weight: 800;
+     letter-spacing: .16em;
+   }
+
+   .nav-item {
+     padding: .5rem .7rem;
+     border-radius: .65rem;
+     color: #a8b7cc;
+     font-size: .82rem;
+     white-space: nowrap;
+     transition: color .15s, background .15s;
+   }
+
+   .nav-item:hover,
+   .nav-item.nav-active {
+     background: rgba(232, 191, 98, .1);
+     color: var(--gold);
+   }
+
+   .learn-tab {
+     padding: .6rem 1rem;
+     border: 1px solid rgba(161, 161, 170, .24);
+     border-radius: .7rem;
+     color: #a8b7cc;
+     font-size: .875rem;
+   }
+
+   .learn-tab-active {
+     border-color: var(--gold);
+     background: rgba(232, 191, 98, .12);
+     color: var(--gold);
+   }
+
+   .snow-on::after {
+     content: '';
+     position: fixed;
+     inset: 0;
+     z-index: 20;
+     pointer-events: none;
+     background-image: radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.75) 98%, transparent),
+       radial-gradient(1.5px 1.5px at 70px 80px, rgba(255,255,255,.6) 98%, transparent),
+       radial-gradient(2px 2px at 130px 40px, rgba(255,255,255,.65) 98%, transparent);
+     background-size: 180px 140px;
+     animation: snow-fall 12s linear infinite;
+     opacity: .48;
+   }
+
+   @keyframes snow-fall {
+     from { background-position: 0 -140px; }
+     to { background-position: 20px 280px; }
+   }
+
+   @media (max-width: 640px) {
+     header > div {
+       flex-wrap: wrap;
+       gap: .75rem;
+     }
+     #mainNav {
+       order: 3;
+       width: 100%;
+       justify-content: flex-start;
+       flex-wrap: nowrap;
+       overflow-x: auto;
+     }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div id="brandMark" class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xl shadow-sm">
+          ລ
+        </div>
+        <div>
+          <h1 id="brandName" class="font-extrabold text-lg leading-tight">Lao Kalaoke AI</h1>
+        </div>
+      </div>
+
+      <nav id="mainNav" class="flex flex-wrap items-center justify-center gap-1" aria-label="ເມນູຫຼັກ">
+        <button class="nav-item nav-active" data-page="translator" onclick="showPage('translator')">ແປ</button>
+        <button class="nav-item" data-page="learn" onclick="showPage('learn')">ຮຽນ</button>
+        <button class="nav-item" data-page="games" onclick="showPage('games')">ເກມ</button>
+        <button class="nav-item" data-page="ranking" onclick="showPage('ranking')">ອັນດັບ</button>
+        <button class="nav-item" data-page="account" onclick="showPage('account')">ບັນຊີ</button>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="proNavBtn" data-page="pro" onclick="showPage('pro')" class="px-3 py-2 rounded-lg border border-yellow-400/30 text-yellow-300 text-sm font-semibold hover:bg-yellow-400/10 transition">
+          ✦ Pro
+        </button>
+        <button id="snowToggleBtn" onclick="toggleSnow()" aria-pressed="false" title="ເປີດ/ປິດຫິມະ" class="px-2.5 py-2 rounded-lg border border-slate-600 text-slate-200 hover:border-yellow-400 transition">
+          ❄
+        </button>
+        <button id="accountBtn" onclick="openAuthModal()" class="px-3 py-2 rounded-lg border border-slate-600 text-slate-200 text-sm font-medium hover:border-yellow-400 transition">
+          ເຂົ້າດ້ວຍ Google
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Converter -->
+  <main id="translatorPage" class="app-page flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+
+    <section class="guide-card mb-7 rounded-2xl p-4 md:p-5 shadow-xl shadow-black/20" aria-label="ໂຄຕາການໃຊ້ງານ">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold text-white">ໂຄຕາມື້ນີ້ <span class="text-yellow-300">• Chat ຟຣີ 5 ຄັ້ງ/ມື້</span></p>
+          <p id="quotaLabel" class="mt-1 text-xs text-zinc-400">ໃຊ້ແລ້ວ 0 / 5 ຄັ້ງ · Pro ບໍ່ຈຳກັດ</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-28 h-2 rounded-full bg-zinc-700 overflow-hidden" aria-hidden="true">
+            <div id="quotaProgress" class="h-full rounded-full bg-yellow-400 transition-all" style="width: 0%"></div>
+          </div>
+          <button id="upgradeProBtn" onclick="openProModal()" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-bold text-sm hover:bg-yellow-300 transition">
+            ອັບເກຣດ Pro
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Direction Bar -->
+    <div class="flex items-center justify-center gap-4 mb-6">
+      <span id="leftLangLabel" class="font-bold text-indigo-600 text-base">ພາສາລາວ (Lao)</span>
+      <button onclick="swapDirection()" title="ສະຫຼັບພາສາ" class="p-2.5 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-slate-700 transition shadow-sm active:scale-95">
+        <svg xmlns="http://w3.org" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+        </svg>
+      </button>
+      <span id="rightLangLabel" class="font-bold text-slate-700 text-base">ຄາລາໂອເກະ (Karaoke)</span>
+    </div>
+
+    <!-- Translator Boxes -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      
+      <!-- Input Box -->
+      <div class="guide-card bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100 transition">
+        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span id="inputHint">ພິມໂຕໜັງສືລາວບ່ອນນີ້...</span>
+          <div class="flex items-center gap-2">
+            <button onclick="pasteText()" class="hover:text-indigo-600 font-medium px-2 py-1 rounded hover:bg-slate-200/60 transition">ວາງ (Paste)</button>
+            <button onclick="clearText()" class="hover:text-red-600 font-medium px-2 py-1 rounded hover:bg-slate-200/60 transition">ລຶບ</button>
+          </div>
+        </div>
+        <textarea id="inputText" rows="6" oninput="handleInputChange()" placeholder="ຕົວຢ່າງ: ສະບາຍດີ ເຈົ້າເຮັດຫຍັງຢູ່?" class="w-full p-4 text-lg resize-none focus:outline-none leading-relaxed"></textarea>
+      </div>
+
+      <!-- Output Box -->
+      <div class="guide-card bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>ຜົນຮັບ (Result)</span>
+          <div class="flex items-center gap-2">
+            <button id="aiAssistBtn" onclick="assistWithAi()" class="flex items-center gap-1 text-white bg-violet-600 hover:bg-violet-700 font-semibold px-2.5 py-1 rounded transition disabled:opacity-60 disabled:cursor-wait">
+              AI ຊ່ວຍແປ
+            </button>
+            <button id="copyBtn" onclick="copyResult()" class="flex items-center gap-1 text-indigo-600 hover:text-indigo-700 font-semibold px-2.5 py-1 rounded bg-indigo-50 hover:bg-indigo-100 transition">
+              <span>ຄັດລອກ (Copy)</span>
+            </button>
+          </div>
+        </div>
+        <div id="outputText" class="w-full p-4 text-lg text-slate-800 min-h-[168px] whitespace-pre-wrap leading-relaxed select-all"></div>
+      </div>
+
+    </div>
+
+    <div id="aiAssistStatus" class="mt-4 text-sm text-violet-700" role="status" aria-live="polite"></div>
+    <section id="aiAssistDetails" class="guide-detail-card hidden mt-3 bg-violet-50 border border-violet-100 rounded-2xl p-4 space-y-3">
+      <div>
+        <h2 class="text-xs font-semibold text-violet-800">ຄວາມໝາຍ (Meaning)</h2>
+        <p id="aiMeaning" class="mt-1 text-sm text-slate-700 whitespace-pre-wrap"></p>
+      </div>
+      <div>
+        <h2 class="text-xs font-semibold text-violet-800">ຕັດວັກພາສາລາວ (Lao word breaks)</h2>
+        <p id="aiSegmentation" class="mt-1 text-sm text-slate-700 whitespace-pre-wrap"></p>
+      </div>
+      <div>
+        <h2 class="text-xs font-semibold text-violet-800">ຄຳອະທິບາຍ / ຄຳສັບແຊັດ</h2>
+        <p id="aiNotes" class="mt-1 text-sm text-slate-700 whitespace-pre-wrap"></p>
+      </div>
+    </section>
+
+    <!-- Quick Sample Chips -->
+    <div class="mt-8">
+      <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">ລອງກົດຕົວຢ່າງປະໂຫຍກ:</p>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="useSample('ສະບາຍດີ ເຈົ້າສະບາຍດີບໍ')" class="text-sm bg-white border border-slate-200 hover:border-indigo-400 px-3.5 py-1.5 rounded-full text-slate-700 transition shadow-sm">
+          ສະບາຍດີ ເຈົ້າສະບາຍດີບໍ
+        </button>
+        <button onclick="useSample('ເຈົ້າເຮັດຫຍັງຢູ່')" class="text-sm bg-white border border-slate-200 hover:border-indigo-400 px-3.5 py-1.5 rounded-full text-slate-700 transition shadow-sm">
+          ເຈົ້າເຮັດຫຍັງຢູ່
+        </button>
+        <button onclick="useSample('ຂ້ອຍຮັກເຈົ້າຫຼາຍໆ')" class="text-sm bg-white border border-slate-200 hover:border-indigo-400 px-3.5 py-1.5 rounded-full text-slate-700 transition shadow-sm">
+          ຂ້ອຍຮັກເຈົ້າຫຼາຍໆ
+        </button>
+        <button onclick="useSample('ອັນນີ້ເທົ່າໃດ ຂອບໃຈ')" class="text-sm bg-white border border-slate-200 hover:border-indigo-400 px-3.5 py-1.5 rounded-full text-slate-700 transition shadow-sm">
+          ອັນນີ້ເທົ່າໃດ ຂອບໃຈ
+        </button>
+      </div>
+    </div>
+
+    <section class="mt-10 grid gap-5 lg:grid-cols-2" aria-label="ຄວາມຮູ້ແລະວິທີໃຊ້ຕົວແປ">
+      <article class="guide-card rounded-2xl p-5 md:p-7">
+        <p class="text-xs font-semibold uppercase tracking-[.2em]">ABOUT LAO KALAOKE</p>
+        <h2 class="mt-2 text-2xl font-bold">ພາສາຄາລາໂອເກະ (Lao Karaoke) ແມ່ນຫຍັງ?</h2>
+        <p class="mt-3 text-sm leading-7">
+          ຄືການຂຽນສຽງອ່ານພາສາລາວດ້ວຍຕົວອັກສອນລາຕິນ ໃຊ້ພິມແຊັດ ອ່ານເນື້ອເພງ ຫຼືຝຶກອອກສຽງໄດ້ສະດວກ. ມັນຊ່ວຍຖອດສຽງລາວ ບໍ່ແມ່ນການແປຄວາມໝາຍເປັນພາສາອັງກິດ.
+        </p>
+        <p class="mt-3 text-sm leading-7">
+          ພິມພາສາລາວແລ້ວອ່ານຜົນເປັນຄາລາໂອເກະໄດ້ທັນທີ ຫຼືກົດສະຫຼັບພາສາເພື່ອປ່ຽນກັບຄືນ. ຄຳດຽວກັນອາດຂຽນຕ່າງກັນຕາມຄວາມເຄີຍຊິນ.
+        </p>
+      </article>
+
+      <article class="guide-card rounded-2xl p-5 md:p-7">
+        <p class="text-xs font-semibold uppercase tracking-[.2em] text-yellow-300">HOW TO USE</p>
+        <h2 class="mt-2 text-2xl font-bold text-white">ວິທີນຳໃຊ້ແບບງ່າຍໆ 3 ຂັ້ນຕອນ</h2>
+        <ol class="mt-5 grid gap-3 lg:grid-cols-3">
+          <li class="guide-detail-card flex gap-4 rounded-xl p-4">
+            <span class="guide-step-number flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold">1</span>
+            <div>
+              <h3 class="font-semibold">ເລືອກພາສາ</h3>
+              <p class="mt-1 text-sm leading-6 text-zinc-300">ເລີ່ມດ້ວຍພາສາລາວໄປຄາລາໂອເກະ ຫຼືກົດປຸ່ມສະຫຼັບພາສາ.</p>
+            </div>
+          </li>
+          <li class="guide-detail-card flex gap-4 rounded-xl p-4">
+            <span class="guide-step-number flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold">2</span>
+            <div>
+              <h3 class="font-semibold">ພິມ ຫຼືວາງຂໍ້ຄວາມ</h3>
+              <p class="mt-1 text-sm leading-6 text-zinc-300">ພິມລົງໃນຊ່ອງດ້ານຊ້າຍ ຫຼືວາງຂໍ້ຄວາມທີ່ຕ້ອງການແປ.</p>
+            </div>
+          </li>
+          <li class="guide-detail-card flex gap-4 rounded-xl p-4">
+            <span class="guide-step-number flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold">3</span>
+            <div>
+              <h3 class="font-semibold">ເບິ່ງຜົນ ແລະຄັດລອກ</h3>
+              <p class="mt-1 text-sm leading-6 text-zinc-300">ຜົນແປຈະປະກົດອັດຕະໂນມັດ. ກົດ “AI ຊ່ວຍແປ” ເມື່ອຢາກໄດ້ຄວາມໝາຍຕາມບໍລິບົດ.</p>
+            </div>
+          </li>
+        </ol>
+      </article>
+    </section>
+
+  </main>
+
+  <main id="learnPage" class="app-page hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+    <section class="guide-card rounded-3xl p-6 md:p-8">
+      <p class="text-xs uppercase tracking-[.2em] text-yellow-300">LEARN LAO KARAOKE</p>
+      <h2 class="mt-2 text-3xl font-bold text-white">ຮຽນພິມລາວແບບຄາລາໂອເກະ</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">ຝຶກຈື່ຄຳສັບ ຟັງການອ່ານ ແລະພິມຕອບດ້ວຍກິດຈະກຳສັ້ນໆ. ຄວາມຄືບໜ້າຈະເກັບໄວ້ໃນ browser ນີ້.</p>
+      <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div class="rounded-xl border border-yellow-400/10 bg-black/30 p-3"><strong id="learnProgressStat" class="block text-xl text-yellow-300">0</strong><span class="text-xs text-zinc-400">ບົດຮຽນຈົບ</span></div>
+        <div class="rounded-xl border border-yellow-400/10 bg-black/30 p-3"><strong class="block text-xl text-white">6</strong><span class="text-xs text-zinc-400">ບັດຄຳສັບ</span></div>
+        <div class="rounded-xl border border-yellow-400/10 bg-black/30 p-3"><strong class="block text-xl text-white">3</strong><span class="text-xs text-zinc-400">ແບບຝຶກ</span></div>
+        <div class="rounded-xl border border-yellow-400/10 bg-black/30 p-3"><strong id="learnScoreStat" class="block text-xl text-white">0</strong><span class="text-xs text-zinc-400">ຄະແນນຝຶກ</span></div>
+      </div>
+    </section>
+
+    <section id="courseSection" class="guide-card mt-6 rounded-2xl p-5 md:p-7" aria-label="ຫຼັກສູດພາສາຄາລາໂອເກະ">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[.2em]">STEP-BY-STEP COURSE</p>
+          <h2 class="mt-2 text-2xl font-bold">ບົດຮຽນລົງມືຝຶກ</h2>
+          <p class="mt-2 text-sm leading-6">ຮຽນຄຳສັບສັ້ນໆ ເບິ່ງຕົວຢ່າງ ແລ້ວລອງພິມຄຳຕອບ. ຜ່ານບົດກ່ອນເພື່ອເປີດບົດຕໍ່ໄປ.</p>
+        </div>
+        <p id="courseProgressLabel" class="guide-detail-card rounded-xl px-4 py-2 text-sm font-semibold">0 / 3 ບົດຮຽນ</p>
+      </div>
+      <div class="mt-4 h-2 overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label="ຄວາມຄືບໜ້າບົດຮຽນ">
+        <div id="courseProgressFill" class="h-full rounded-full bg-sky-500 transition-all" style="width:0%"></div>
+      </div>
+      <div id="courseLessonNav" class="mt-5 grid gap-3 sm:grid-cols-3" role="group" aria-label="ເລືອກບົດຮຽນ"></div>
+
+      <article class="guide-detail-card mt-5 rounded-2xl p-5">
+        <p id="courseLessonNumber" class="text-xs font-semibold uppercase tracking-wider">ບົດຮຽນ 1 / 3</p>
+        <h3 id="courseLessonTitle" class="mt-2 text-xl font-bold"></h3>
+        <p id="courseLessonIntro" class="mt-2 text-sm leading-7"></p>
+        <div class="mt-5">
+          <h4 class="text-sm font-semibold">ຄຳສັບໃນບົດນີ້</h4>
+          <div id="courseLessonWords" class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+
+        <form id="coursePracticeForm" class="guide-card mt-5 rounded-xl p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider">ລອງຝຶກ</p>
+          <p class="mt-2 text-sm">ພິມຄາລາໂອເກະຂອງຄຳນີ້:</p>
+          <p id="courseLessonPrompt" class="mt-1 text-xl font-bold"></p>
+          <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+            <input id="courseAnswer" type="text" autocomplete="off" placeholder="ພິມຄຳອ່ານ..." class="flex-1 rounded-lg border border-slate-400/25 px-3 py-2.5">
+            <button id="courseCheckBtn" type="submit" class="rounded-lg bg-sky-800 px-4 py-2.5 font-semibold">ກວດຄຳຕອບ</button>
+            <button id="courseNextBtn" type="button" onclick="nextCourseLesson()" class="hidden rounded-lg border border-slate-400/30 px-4 py-2.5 font-semibold">ບົດຕໍ່ໄປ →</button>
+          </div>
+          <p id="courseFeedback" class="mt-3 text-sm" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+
+    <section class="mt-6 grid gap-5 lg:grid-cols-2" aria-label="ບົດຮຽນພື້ນຖານຄາລາໂອເກະ">
+      <article class="guide-card rounded-2xl p-5 md:p-7">
+        <p class="text-xs font-semibold uppercase tracking-[.2em]">BEGINNER VOCABULARY</p>
+        <h2 class="mt-2 text-2xl font-bold">ຄຳສັບທີ່ໃຊ້ບ່ອຍ</h2>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <div class="guide-detail-card rounded-xl p-4"><p class="font-semibold">ສະບາຍດີ <span class="font-normal">· sabaidi</span></p></div>
+          <div class="guide-detail-card rounded-xl p-4"><p class="font-semibold">ຂອບໃຈ <span class="font-normal">· khob jai</span></p></div>
+          <div class="guide-detail-card rounded-xl p-4"><p class="font-semibold">ຂ້ອຍຮັກເຈົ້າ <span class="font-normal">· khoi huk jao</span></p></div>
+          <div class="guide-detail-card rounded-xl p-4"><p class="font-semibold">ເຈົ້າຢູ່ໃສ <span class="font-normal">· jao u sai</span></p></div>
+        </div>
+        <h3 class="mt-6 text-sm font-semibold">ຄຳດຽວອາດຂຽນໄດ້ຫຼາຍແບບ</h3>
+        <p class="mt-2 text-sm leading-7">
+          ຕົວຢ່າງ ຄຳວ່າ “ສະບາຍດີ” ອາດພົບເປັນ <span class="font-semibold">sabaidi</span> ຫຼື <span class="font-semibold">sah baiy dee</span>. ເລືອກແບບທີ່ອ່ານງ່າຍ ແລະໃຊ້ໃຫ້ສະໝ່ຳສະເໝີ.
+        </p>
+      </article>
+
+      <article class="guide-card rounded-2xl p-5 md:p-7">
+        <h3 class="text-lg font-bold">ປະໂຫຍກທີ່ພົບເລື້ອຍ</h3>
+        <div class="mt-3 space-y-3">
+          <div class="guide-detail-card rounded-xl p-4">
+            <p class="font-semibold">ເຈົ້າຢູ່ໃສ? <span class="font-normal">· jao u sai</span></p>
+            <p class="mt-1 text-sm">ໃຊ້ຖາມວ່າອີກຝ່າຍຢູ່ບ່ອນໃດ.</p>
+          </div>
+          <div class="guide-detail-card rounded-xl p-4">
+            <p class="font-semibold">ຂ້ອຍກຳລັງໄປ <span class="font-normal">· khoi kum lung pai</span></p>
+            <p class="mt-1 text-sm">ໃຊ້ບອກວ່າກຳລັງເດີນທາງໄປ.</p>
+          </div>
+          <div class="guide-detail-card rounded-xl p-4">
+            <p class="font-semibold">ອັນນີ້ເທົ່າໃດ? <span class="font-normal">· an ni thao dai</span></p>
+            <p class="mt-1 text-sm">ໃຊ້ຖາມລາຄາຂອງສິ່ງຂອງ.</p>
+          </div>
+        </div>
+        <p class="mt-4 rounded-xl border border-slate-400/20 bg-black/20 p-4 text-sm leading-6">
+          ຄາລາໂອເກະອາດບໍ່ສະແດງສຽງວັນນະຍຸດຄົບທຸກຄຳ. ຖ້າຄຳໃດອ່ານໄດ້ຫຼາຍຄວາມໝາຍ ໃຫ້ອ່ານທັງປະໂຫຍກເພື່ອເບິ່ງບໍລິບົດ.
+        </p>
+      </article>
+    </section>
+
+    <section class="guide-card mt-6 rounded-2xl p-4 md:p-6">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="ກິດຈະກຳຮຽນ">
+        <button id="learnFlashcardTab" onclick="setLearnMode('flashcards')" class="learn-tab learn-tab-active" role="tab" aria-selected="true">ບັດຄຳ</button>
+        <button id="learnQuizTab" onclick="setLearnMode('quiz')" class="learn-tab" role="tab" aria-selected="false">ຄວິຊ</button>
+        <button id="learnTypingTab" onclick="setLearnMode('typing')" class="learn-tab" role="tab" aria-selected="false">ຝຶກພິມ</button>
+      </div>
+
+      <section id="flashcardPanel" class="mt-5" role="tabpanel">
+        <div class="flex items-center justify-between text-xs text-zinc-400">
+          <span id="flashcardPosition">ບັດ 1 / 6</span>
+          <button onclick="speakFlashcard()" class="rounded-lg border border-yellow-400/20 px-3 py-1.5 text-yellow-300 hover:bg-yellow-400/10">🔊 ຟັງສຽງ</button>
+        </div>
+        <button id="flashcardFace" onclick="flipFlashcard()" class="mt-3 flex min-h-52 w-full flex-col items-center justify-center rounded-2xl border border-yellow-400/20 bg-black/40 p-6 text-center transition hover:border-yellow-400/50">
+          <span id="flashcardLabel" class="text-xs uppercase tracking-widest text-zinc-500">ພາສາລາວ</span>
+          <strong id="flashcardText" class="mt-4 text-4xl font-bold text-white">ສະບາຍດີ</strong>
+          <span class="mt-4 text-xs text-zinc-500">ກົດເພື່ອພິກບັດ</span>
+        </button>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex gap-2">
+            <button onclick="moveFlashcard(-1)" class="rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-200 hover:border-yellow-400">← ກ່ອນໜ້າ</button>
+            <button onclick="moveFlashcard(1)" class="rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-200 hover:border-yellow-400">ຖັດໄປ →</button>
+          </div>
+          <button onclick="completeLesson()" class="rounded-lg bg-yellow-400 px-4 py-2 text-sm font-bold text-black hover:bg-yellow-300">ຈົບບົດຮຽນນີ້</button>
+        </div>
+        <p id="flashcardStatus" class="mt-3 text-sm text-yellow-300" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="quizPanel" class="hidden mt-5" role="tabpanel">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-zinc-500">ຄຳຖາມສັ້ນ</p>
+            <h3 id="quizQuestion" class="mt-2 text-xl font-semibold text-white">ຄຳວ່າ ສະບາຍດີ ຂຽນແບບພິມລົມແນວໃດ?</h3>
+          </div>
+          <button onclick="nextQuizQuestion()" class="rounded-lg border border-yellow-400/20 px-3 py-2 text-sm text-yellow-300">ຂໍ້ຕໍ່ໄປ</button>
+        </div>
+        <div id="quizAnswers" class="mt-4 grid gap-2 sm:grid-cols-2"></div>
+        <p id="quizStatus" class="mt-3 text-sm text-yellow-300" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="lessonTypingPanel" class="hidden mt-5" role="tabpanel">
+        <p class="text-xs uppercase tracking-widest text-zinc-500">ພິມຄຳຕອບ</p>
+        <p id="typingLaoPrompt" class="mt-2 text-2xl font-bold text-white">ຂອບໃຈ</p>
+        <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+          <input id="lessonTypingAnswer" type="text" autocomplete="off" placeholder="ພິມເປັນຄາລາໂອເກະ..." class="flex-1 rounded-lg border border-yellow-400/15 px-3 py-2.5">
+          <button onclick="checkLessonTyping()" class="rounded-lg bg-yellow-400 px-4 py-2.5 font-bold text-black">ກວດຄຳຕອບ</button>
+        </div>
+        <p id="lessonTypingStatus" class="mt-3 text-sm text-yellow-300" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+
+  <main id="gamesPage" class="app-page hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+    <section class="guide-card rounded-3xl p-6 md:p-8">
+      <p class="text-xs uppercase tracking-[.2em] text-yellow-300">KARAOKE ARCADE</p>
+      <h2 class="mt-2 text-3xl font-bold text-white">ເກມຝຶກພິມຄາລາໂອເກະ</h2>
+      <p class="mt-3 text-sm text-zinc-400">ພິມຄຳອ່ານໃຫ້ຖືກກ່ອນເວລາໝົດ. ຄະແນນເກັບໃນ browser ນີ້ເທົ່ານັ້ນ.</p>
+      <div class="mt-6 grid gap-4 md:grid-cols-[1.3fr_.7fr]">
+        <div class="rounded-2xl border border-yellow-400/15 bg-black/35 p-5">
+          <p class="text-sm text-zinc-400">ພິມຄາລາໂອເກະຂອງຄຳນີ້:</p>
+          <p id="gameLaoPrompt" class="mt-4 text-4xl font-bold text-white">ສະບາຍດີ</p>
+          <input id="gameAnswer" type="text" disabled autocomplete="off" oninput="handleGameTyping()" placeholder="ຄຳອ່ານເປັນລາຕິນ..." class="mt-5 w-full rounded-xl border border-yellow-400/20 px-4 py-3 text-lg">
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button id="gameStartBtn" onclick="startTypingGame()" class="rounded-lg bg-yellow-400 px-5 py-2.5 font-bold text-black">ເລີ່ມເກມ 30 ວິນາທີ</button>
+            <span id="gameStatus" class="text-sm text-yellow-300" role="status" aria-live="polite">ກົດເລີ່ມເກມເພື່ອຫຼິ້ນ</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 md:grid-cols-1">
+          <div class="rounded-2xl border border-yellow-400/15 bg-black/35 p-5"><p class="text-xs text-zinc-500">ເວລາເຫຼືອ</p><strong id="gameTimer" class="mt-2 block text-4xl text-yellow-300">30</strong></div>
+          <div class="rounded-2xl border border-yellow-400/15 bg-black/35 p-5"><p class="text-xs text-zinc-500">ຄະແນນຮອບນີ້</p><strong id="gameScore" class="mt-2 block text-4xl text-white">0</strong><p id="gameBest" class="mt-2 text-xs text-zinc-400">ສະຖິຕິສູງສຸດ: 0</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="rankingPage" class="app-page hidden flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+    <section class="guide-card rounded-3xl p-6 md:p-8">
+      <p class="text-xs uppercase tracking-[.2em] text-yellow-300">LOCAL LEADERBOARD</p>
+      <h2 class="mt-2 text-3xl font-bold text-white">ອັນດັບນັກຮຽນ</h2>
+      <p class="mt-3 text-sm text-zinc-400">ຄະແນນຕົວຢ່າງແລະຄະແນນຈາກ browser ນີ້. ຍັງບໍ່ແມ່ນອັນດັບລວມຈາກຜູ້ໃຊ້ທຸກຄົນ.</p>
+      <p id="leaderboardStatus" class="mt-3 text-sm text-yellow-300" role="status" aria-live="polite"></p>
+      <ol id="leaderboardList" class="mt-6 space-y-2"></ol>
+    </section>
+  </main>
+
+  <main id="accountPage" class="app-page hidden flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+    <section class="guide-card rounded-3xl p-6 md:p-8">
+      <p class="text-xs uppercase tracking-[.2em] text-yellow-300">MY ACCOUNT</p>
+      <h2 class="mt-2 text-3xl font-bold text-white">ບັນຊີຂອງຂ້ອຍ</h2>
+      <div id="accountPageSignedIn" class="hidden mt-5 rounded-2xl border border-yellow-400/15 bg-black/30 p-5">
+        <p id="accountPageName" class="text-xl font-semibold text-white"></p>
+        <p id="accountPageEmail" class="mt-1 text-sm text-zinc-400"></p>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <div class="rounded-xl bg-zinc-900 p-4"><span class="text-xs text-zinc-500">ໃຊ້ Chat ມື້ນີ້</span><strong id="accountDailyUsage" class="mt-1 block text-2xl text-yellow-300">0 / 5</strong></div>
+          <div class="rounded-xl bg-zinc-900 p-4"><span class="text-xs text-zinc-500">ບົດຮຽນຈົບ</span><strong id="accountLessonCount" class="mt-1 block text-2xl text-white">0</strong></div>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button onclick="showPage('pro')" class="rounded-lg bg-yellow-400 px-4 py-2 font-bold text-black">ເບິ່ງ Pro</button>
+          <button onclick="mockSignOut(); renderAccountPage()" class="rounded-lg border border-zinc-700 px-4 py-2 text-zinc-200">ອອກຈາກລະບົບ</button>
+        </div>
+      </div>
+      <div id="accountPageSignedOut" class="mt-5 rounded-2xl border border-yellow-400/15 bg-black/30 p-5">
+        <p class="text-sm text-zinc-300">ເຂົ້າລະບົບຕົວຢ່າງເພື່ອເບິ່ງສະຖິຕິໃນ browser ນີ້.</p>
+        <button onclick="openAuthModal()" class="mt-4 rounded-lg bg-yellow-400 px-4 py-2 font-bold text-black">ເຂົ້າດ້ວຍ Google</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="proPage" class="app-page hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+    <section class="guide-card rounded-3xl p-6 md:p-8">
+      <p class="text-xs uppercase tracking-[.2em] text-yellow-300">LAO KALAOKE AI PRO</p>
+      <h2 class="mt-2 text-3xl font-bold text-white">ປົດລັອກການໃຊ້ Pro</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">ໃຊ້ການຖອດສຽງແບບ Pro ໂດຍບໍ່ຈຳກັດ. ເລືອກແພັກເກດເພື່ອເບິ່ງຂັ້ນຕອນຊຳລະ.</p>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <button onclick="selectPlan('week'); openProModal()" class="rounded-2xl border border-yellow-400/15 bg-black/30 p-5 text-left hover:border-yellow-400 transition"><span class="text-sm text-zinc-400">7 ມື້</span><strong class="mt-2 block text-2xl text-white">10,000 ₭</strong><span class="mt-2 block text-xs text-zinc-500">ເລືອກແພັກເກດ</span></button>
+        <button onclick="selectPlan('month'); openProModal()" class="rounded-2xl border border-yellow-400/15 bg-black/30 p-5 text-left hover:border-yellow-400 transition"><span class="text-sm text-zinc-400">30 ມື້</span><strong class="mt-2 block text-2xl text-white">25,000 ₭</strong><span class="mt-2 block text-xs text-zinc-500">ເລືອກແພັກເກດ</span></button>
+        <button onclick="selectPlan('year'); openProModal()" class="rounded-2xl border border-yellow-400/15 bg-black/30 p-5 text-left hover:border-yellow-400 transition"><span class="text-sm text-yellow-300">ຄຸ້ມຄ່າ</span><strong class="mt-2 block text-2xl text-white">99,000 ₭</strong><span class="mt-2 block text-xs text-zinc-500">ເລືອກແພັກເກດ</span></button>
+      </div>
+      <p class="mt-5 rounded-xl border border-yellow-400/10 bg-black/30 p-4 text-xs leading-relaxed text-zinc-400">ການຈ່າຍເງິນ ແລະ QR ຍັງເປັນຕົວຢ່າງ. ເພີ່ມ QR ຮ້ານຄ້າ ແລະການກວດສອບການໂອນກ່ອນເປີດໃຊ້ຈິງ.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200/60">
+    Lao Kalaoke AI • Chat ຟຣີ 5 ຄັ້ງ/ມື້ · Pro ບໍ່ຈຳກັດ
+    <p class="mt-2">
+      <a href="https://www.facebook.com/share/1UPzuA1GTz/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-slate-400 hover:decoration-white">
+        Facebook: Dosem oudom
+      </a>
+    </p>
+  </footer>
+
+  <div id="proModal" class="modal-overlay hidden" onclick="closeModal('proModal')" role="presentation">
+    <section class="modal-card p-5 md:p-7" role="dialog" aria-modal="true" aria-labelledby="proTitle" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[.2em] text-yellow-300">LAO KALAOKE AI PRO</p>
+          <h2 id="proTitle" class="mt-2 text-2xl font-bold text-white">ເລືອກແພັກເກດ Pro</h2>
+          <p class="mt-2 text-sm text-zinc-400">ໃຊ້ Pro ບໍ່ຈຳກັດ · ຈ່າຍຄັ້ງດຽວຕາມໄລຍະແພັກເກດ</p>
+        </div>
+        <button onclick="closeModal('proModal')" aria-label="ປິດ" class="px-2 text-2xl text-zinc-400 hover:text-white">&times;</button>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-3" role="group" aria-label="ເລືອກແພັກເກດ">
+        <button class="plan-option rounded-xl border border-yellow-400/20 bg-zinc-900 p-4 text-left transition" data-plan="week" aria-pressed="false" onclick="selectPlan('week')">
+          <span class="block text-xs text-zinc-400">7 ມື້</span>
+          <strong class="mt-2 block text-xl text-white">10,000 ₭</strong>
+          <span class="mt-1 block text-xs text-zinc-500">Pro 1 ອາທິດ</span>
+        </button>
+        <button class="plan-option rounded-xl border border-yellow-400/20 bg-zinc-900 p-4 text-left transition" data-plan="month" aria-pressed="false" onclick="selectPlan('month')">
+          <span class="block text-xs text-zinc-400">30 ມື້</span>
+          <strong class="mt-2 block text-xl text-white">25,000 ₭</strong>
+          <span class="mt-1 block text-xs text-zinc-500">Pro 1 ເດືອນ</span>
+        </button>
+        <button class="plan-option rounded-xl border border-yellow-400/20 bg-zinc-900 p-4 text-left transition" data-plan="year" aria-pressed="true" onclick="selectPlan('year')">
+          <span class="block text-xs text-yellow-300">ຄຸ້ມຄ່າ</span>
+          <strong class="mt-2 block text-xl text-white">99,000 ₭</strong>
+          <span class="mt-1 block text-xs text-zinc-500">Pro 1 ປີ</span>
+        </button>
+      </div>
+
+      <div class="mt-5 rounded-2xl border border-yellow-400/15 bg-black/30 p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="qr-placeholder shrink-0" aria-label="QR ຕົວຢ່າງ ບໍ່ສາມາດສະແກນຈ່າຍໄດ້">QR DEMO</div>
+          <div class="text-sm">
+            <p class="font-semibold text-white">ຊຳລະຜ່ານ Lao QR</p>
+            <p id="selectedPlanLabel" class="mt-1 text-yellow-300">Pro 1 ປີ · 99,000 ₭</p>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-400">ຕົວຢ່າງໜ້າຊຳລະເງິນເທົ່ານັ້ນ. QR ນີ້ບໍ່ແມ່ນ QR ຮັບເງິນ ແລະຍັງບໍ່ປົດລັອກ Pro. ຕ້ອງເພີ່ມ QR ຮ້ານຄ້າ ແລະການກວດສອບການໂອນກ່ອນເປີດຮັບຈ່າຍຈິງ.</p>
+          </div>
+        </div>
+      </div>
+      <div id="paymentStatus" class="mt-3 text-sm text-yellow-300" role="status" aria-live="polite"></div>
+      <div class="mt-5 flex flex-col-reverse sm:flex-row sm:justify-between gap-3">
+        <button onclick="previewProMode()" class="rounded-lg border border-yellow-400/30 px-4 py-2.5 text-sm font-semibold text-yellow-300 hover:bg-yellow-400/10 transition">
+          ລອງເບິ່ງ Pro (ຕົວຢ່າງ)
+        </button>
+        <button onclick="reportDemoPayment()" class="rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-bold text-black hover:bg-yellow-300 transition">
+          ແຈ້ງຊຳລະ (ຕົວຢ່າງ)
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div id="authModal" class="modal-overlay hidden" onclick="closeModal('authModal')" role="presentation">
+    <section class="modal-card p-5 md:p-7" role="dialog" aria-modal="true" aria-labelledby="authTitle" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[.2em] text-yellow-300">LAO KALAOKE AI ACCOUNT</p>
+          <h2 id="authTitle" class="mt-2 text-2xl font-bold text-white">ເຂົ້າລະບົບ</h2>
+        </div>
+        <button onclick="closeModal('authModal')" aria-label="ປິດ" class="px-2 text-2xl text-zinc-400 hover:text-white">&times;</button>
+      </div>
+      <div id="authSignedInPanel" class="hidden mt-5 rounded-xl border border-yellow-400/15 bg-black/30 p-4">
+        <p class="text-sm text-zinc-400">ເຂົ້າລະບົບແບບຕົວຢ່າງແລ້ວ</p>
+        <p id="signedInName" class="mt-1 font-semibold text-white"></p>
+        <p id="signedInEmail" class="text-sm text-zinc-400"></p>
+        <button onclick="mockSignOut()" class="mt-4 rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-200 hover:border-yellow-400 transition">ອອກຈາກລະບົບ</button>
+      </div>
+      <div id="authFormPanel">
+        <div class="mt-4 flex gap-2 rounded-xl bg-zinc-950 p-1">
+          <button id="loginTab" onclick="setAuthView('login')" class="flex-1 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold text-black">ເຂົ້າລະບົບ</button>
+          <button id="registerTab" onclick="setAuthView('register')" class="flex-1 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-400">ສ້າງບັນຊີ</button>
+        </div>
+        <p class="mt-4 rounded-lg border border-yellow-400/15 bg-yellow-400/5 p-3 text-xs leading-relaxed text-zinc-300">Prototype ເທົ່ານັ້ນ: ປຸ່ມ Google ຍັງບໍ່ໄດ້ເຊື່ອມ OAuth. ຊື່ ແລະອີເມວຈະຖືກເກັບໃນ localStorage ຂອງ browser ນີ້ເທົ່ານັ້ນ.</p>
+        <form id="authForm" class="mt-4 space-y-3">
+          <label id="nameField" class="hidden text-sm text-zinc-300">ຊື່ທີ່ສະແດງ
+            <input id="authName" type="text" autocomplete="off" placeholder="ຊື່ຂອງທ່ານ" class="mt-1.5 w-full rounded-lg border border-yellow-400/15 px-3 py-2.5 text-sm outline-none">
+          </label>
+          <label class="block text-sm text-zinc-300">ອີເມວ
+            <input id="authEmail" type="email" autocomplete="off" required placeholder="you@example.com" class="mt-1.5 w-full rounded-lg border border-yellow-400/15 px-3 py-2.5 text-sm outline-none">
+          </label>
+          <button type="submit" class="flex w-full items-center justify-center gap-3 rounded-lg bg-white px-4 py-3 font-semibold text-zinc-900 hover:bg-zinc-200 transition">
+            <span class="font-bold text-lg text-blue-600">G</span>
+            <span id="authSubmit">ສືບຕໍ່ດ້ວຍ Google (ຕົວຢ່າງ)</span>
+          </button>
+        </form>
+      </div>
+      <p id="authStatus" class="mt-3 text-sm text-yellow-300" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+ 
+
+<script>
+    let direction = 'lao-to-karaoke';
+    let styleMode = 'chat';
+    let aiRequestController = null;
+    let isDemoPro = false;
+    let currentUser = null;
+    let authView = 'login';
+    let selectedPlan = 'year';
+    const FREE_DAILY_LIMIT = 5;
+    const USAGE_STORAGE_KEY = 'lao-kalaoke-daily-usage-v1';
+    const AUTH_STORAGE_KEY = 'lao-kalaoke-demo-user-v1';
+    const LEARN_PROGRESS_KEY = 'lao-kalaoke-learn-progress-v1';
+    const LEARN_POINTS_KEY = 'lao-kalaoke-learn-points-v1';
+    const GAME_BEST_KEY = 'lao-kalaoke-game-best-v1';
+
+    const practiceWords = [
+      { lao: 'ສະບາຍດີ', roman: 'sabaidi' },
+      { lao: 'ຂອບໃຈ', roman: 'khob jai' },
+      { lao: 'ຂ້ອຍ', roman: 'khoi' },
+      { lao: 'ເຈົ້າ', roman: 'jao' },
+      { lao: 'ກິນເຂົ້າ', roman: 'kin khao' },
+      { lao: 'ຢູ່ໃສ', roman: 'u sai' }
+    ];
+
+    const courseLessons = [
+      {
+        id: 'course-greetings',
+        title: 'ບົດ 1: ຄຳທັກທາຍ',
+        intro: 'ຈື່ຄຳສັ້ນໆທີ່ໃຊ້ເລີ່ມຕົ້ນການສົນທະນາ ແລະຕອບກັບຢ່າງສຸພາບ.',
+        words: [
+          { lao: 'ສະບາຍດີ', roman: 'sabaidi', note: 'ໃຊ້ທັກທາຍ' },
+          { lao: 'ຂອບໃຈ', roman: 'khob jai', note: 'ໃຊ້ເມື່ອຂອບໃຈ' }
+        ],
+        prompt: 'ຂອບໃຈ',
+        answer: 'khob jai'
+      },
+      {
+        id: 'course-pronouns',
+        title: 'ບົດ 2: ຂ້ອຍ ແລະ ເຈົ້າ',
+        intro: 'ຮຽນຄຳແທນຕົວງ່າຍໆ ແລ້ວລອງປະກອບເປັນປະໂຫຍກສັ້ນ.',
+        words: [
+          { lao: 'ຂ້ອຍ', roman: 'khoi', note: 'ໝາຍເຖິງຜູ້ເວົ້າ' },
+          { lao: 'ເຈົ້າ', roman: 'jao', note: 'ໝາຍເຖິງຄູ່ສົນທະນາ' },
+          { lao: 'ຂ້ອຍຮັກເຈົ້າ', roman: 'khoi huk jao', note: 'ຂ້ອຍ + ຮັກ + ເຈົ້າ' }
+        ],
+        prompt: 'ຂ້ອຍຮັກເຈົ້າ',
+        answer: 'khoi huk jao'
+      },
+      {
+        id: 'course-conversation',
+        title: 'ບົດ 3: ຖາມທາງ ແລະ ຖາມລາຄາ',
+        intro: 'ນຳຄຳທີ່ຮຽນມາໃຊ້ໃນສະຖານະການປະຈຳວັນ. ອ່ານຄຳຮອບຂ້າງເພື່ອຊ່ວຍເດົາຄວາມໝາຍ.',
+        words: [
+          { lao: 'ເຈົ້າຢູ່ໃສ?', roman: 'jao u sai', note: 'ຖາມວ່າຢູ່ບ່ອນໃດ' },
+          { lao: 'ຂ້ອຍກຳລັງໄປ', roman: 'khoi kum lung pai', note: 'ບອກວ່າກຳລັງໄປ' },
+          { lao: 'ອັນນີ້ເທົ່າໃດ?', roman: 'an ni thao dai', note: 'ຖາມລາຄາ' }
+        ],
+        prompt: 'ເຈົ້າຢູ່ໃສ?',
+        answer: 'jao u sai'
+      }
+    ];
+
+    let courseLessonIndex = 0;
+    let flashcardIndex = 0;
+    let flashcardFlipped = false;
+    let lessonTypingIndex = 1;
+    let quizWordIndex = 0;
+    let quizCorrectCount = 0;
+    let gameTimerId = null;
+    let gameSeconds = 30;
+    let gameScore = 0;
+    let gameWordIndex = 0;
+
+    const commonWords = [
+      { lao: 'ສະບາຍດີ', chat: 'sabaidi', moh: 'sabaidi' },
+      { lao: 'ຂອບໃຈຫຼາຍໆ', chat: 'khob jai laiy2', moh: 'khopchai lai lai' },
+      { lao: 'ຂອບໃຈ', chat: 'khob jai', moh: 'khopchai' },
+      { lao: 'ເຮັດຫຍັງຢູ່', chat: 'h y u', moh: 'het nyang you' },
+      { lao: 'ຂ້ອຍ', chat: 'khoi', moh: 'khoi' },
+      { lao: 'ເຈົ້າ', chat: 'jao', moh: 'chao' },
+      { lao: 'ເຮັດ', chat: 'het', moh: 'het' },
+      { lao: 'ຫຍັງ', chat: 'yh', moh: 'nyang' },
+      { lao: 'ຢູ່', chat: 'u', moh: 'you' },
+      { lao: 'ຮັກ', chat: 'huk', moh: 'hak' },
+      { lao: 'ໜ້າຮັກ', chat: 'nhuk', moh: 'na hak' },
+      { lao: 'ຄົນ', chat: 'khn', moh: 'khon' },
+      { lao: 'ຫຼາຍໆ', chat: 'laiy2', moh: 'lai lai' },
+      { lao: 'ຫຼາຍ', chat: 'laiy', moh: 'lai' },
+      { lao: 'ບໍ່', chat: 'bor', moh: 'bo' },
+      { lao: 'ບໍ', chat: 'bor', moh: 'bo' },
+      { lao: 'ມັນ', chat: 'mun', moh: 'man' },
+      { lao: 'ຕິດ', chat: 'tid', moh: 'tit' },
+      { lao: 'ກັນ', chat: 'kun', moh: 'kan' },
+      { lao: 'ອ່ານ', chat: 'arn', moh: 'an' },
+      { lao: 'ອອກ', chat: 'ork', moh: 'ok' },
+      { lao: 'ເຂົ້າໃຈ', chat: 'khao jai', moh: 'khao chai' },
+      { lao: 'ເທົ່າໃດ', chat: 'thao dai', moh: 'thao dai' },
+      { lao: 'ຢູ່ໃສ', chat: 'u sai', moh: 'you sai' },
+      { lao: 'ກຳລັງ', chat: 'kum lung', moh: 'kamlang' },
+      { lao: 'ມື້ອື່ນ', chat: 'mue uen', moh: 'mue uen' },
+      { lao: 'ໄປ', chat: 'pai', moh: 'pai' },
+      { lao: 'ມາ', chat: 'ma', moh: 'ma' },
+      { lao: 'ກິນ', chat: 'kin', moh: 'kin' },
+      { lao: 'ເຂົ້າ', chat: 'khao', moh: 'khao' },
+      { lao: 'ນ້ຳ', chat: 'num', moh: 'nam' },
+      { lao: 'ແຊບ', chat: 'saeb', moh: 'saep' },
+      { lao: 'ຫວາ', chat: 'wah', moh: 'wa' },
+      { lao: 'ລະ', chat: 'lah', moh: 'la' },
+      { lao: 'ແລ້ວ', chat: 'lw', moh: 'lw' },
+      { lao: 'ໄດ້', chat: 'dai', moh: 'dai' },
+      { lao: 'ດີ', chat: 'di', moh: 'di' },
+      { lao: 'ງາມ', chat: 'ngam', moh: 'ngam' },
+      { lao: 'ຄິດຮອດ', chat: 'khid hord', moh: 'khit hot' },
+      { lao: 'ມື້ນີ້', chat: 'mue ni', moh: 'mue ni' },
+      { lao: 'ຕອນນີ້', chat: 'torn ni', moh: 'ton ni' },
+      { lao: 'ໃສ', chat: 'sai', moh: 'sai' },
+      { lao: 'ໃຜ', chat: 'phai', moh: 'phai' },
+      { lao: 'ເປັນ', chat: 'pen', moh: 'pen' },
+      { lao: 'ມີ', chat: 'mi', moh: 'mi' },
+      { lao: 'ຢາກ', chat: 'yark', moh: 'yak' },
+      { lao: 'ນອນ', chat: 'norn', moh: 'non' },
+      { lao: 'ຕື່ນ', chat: 'tuen', moh: 'tuen' },
+      { lao: 'ວຽກ', chat: 'viak', moh: 'viak' },
+      { lao: 'ຮຽນ', chat: 'hian', moh: 'hian' },
+      { lao: 'ບ້ານ', chat: 'barn', moh: 'ban' },
+      { lao: 'ເມືອ', chat: 'muea', moh: 'muea' },
+      { lao: 'ກັບ', chat: 'kub', moh: 'kap' },
+      { lao: 'ກະ', chat: 'ka', moh: 'ka' },
+      { lao: 'ກໍ', chat: 'kor', moh: 'ko' },
+      { lao: 'ໂອເຄ', chat: 'ok', moh: 'ok' },
+      { lao: 'ເດີ້', chat: 'der', moh: 'doe' },
+      { lao: 'ເນາະ', chat: 'nor', moh: 'no' },
+      { lao: 'ຈ້າ', chat: 'ja', moh: 'cha' },
+      { lao: 'ໂດຍ', chat: 'doi', moh: 'doi' }
+    ];
+
+    const chatSlangToLao = {
+      'khn': 'ຄົນ', 'khon': 'ຄົນ', 'kn': 'ຄົນ',
+      'nhux': 'ໜ້າຮັກ', 'nhuk': 'ໜ້າຮັກ', 'nahuk': 'ໜ້າຮັກ', 'narak': 'ໜ້າຮັກ',
+      'hux': 'ຮັກ', 'huk': 'ຮັກ', 'hak': 'ຮັກ', 'hx': 'ຮັກ',
+      'mux': 'ມັກ', 'muk': 'ມັກ', 'mak': 'ມັກ', 'mx': 'ມັກ',
+      'yh': 'ຫຍັງ', 'y': 'ຫຍັງ', 'h': 'ເຮັດ', 'u': 'ຢູ່', 'you': 'ຢູ່',
+      'br': 'ບໍ່', 'bor': 'ບໍ່', 'bo': 'ບໍ່', 'b': 'ບໍ່',
+      'wah': 'ຫວາ', 'wa': 'ຫວາ', 'hv': 'ຫວາ', 'hva': 'ຫວາ',
+      'lah': 'ລະ', 'la': 'ລະ', 'l': 'ລະ', 'laew': 'ແລ້ວ', 'leo': 'ແລ້ວ',
+      'sbd': 'ສະບາຍດີ', 'sabaidee': 'ສະບາຍດີ',
+      'khj': 'ຂອບໃຈ', 'khobchai': 'ຂອບໃຈ',
+      'k': 'ຂ້ອຍ', 'kh': 'ຂ້ອຍ', 'koi': 'ຂ້ອຍ',
+      'j': 'ເຈົ້າ', 'chao': 'ເຈົ້າ', 'jao': 'ເຈົ້າ',
+      'pai': 'ໄປ', 'p': 'ໄປ', 'ma': 'ມາ', 'm': 'ມາ',
+      'kin': 'ກິນ', 'khao': 'ເຂົ້າ', 'num': 'ນ້ຳ', 'nam': 'ນ້ຳ',
+      'dai': 'ໄດ້', 'd': 'ດີ', 'dee': 'ດີ', 'di': 'ດີ',
+      'kor': 'ກໍ', 'ka': 'ກະ', 'der': 'ເດີ້', 'nor': 'ເນາະ', 'no': 'ເນາະ',
+      'ni': 'ນີ້', 'nee': 'ນີ້', 'nun': 'ນັ້ນ', 'nan': 'ນັ້ນ',
+      'sai': 'ໃສ', 'phai': 'ໃຜ', 'mue': 'ມື້', 'niam': 'ຍາມ',
+      'kid': 'ຄິດ', 'khit': 'ຄິດ', 'kx': 'ຄິດ',
+      'norn': 'ນອນ', 'non': 'ນອນ', 'viak': 'ວຽກ', 'wiak': 'ວຽກ',
+      'doi': 'ໂດຍ', 'doy': 'ໂດຍ', 'ok': 'ໂອເຄ', 'ung': 'ຫຍັງ',
+      'jai': 'ໃຈ', 'jy': 'ໃຈ', 'khm': 'ຄຳ', 'kum': 'ຄຳ',
+      'phm': 'ຜົມ', 'sao': 'ສາວ', 'bao': 'ບ່າວ', 'ai': 'ອ້າຍ', 'nong': 'ນ້ອງ'
+    };
+
+    const dictMap = {};
+    commonWords.forEach(w => { dictMap[w.lao] = w; });
+
+    const initialMap = {
+      'ກ': 'k', 'ຂ': 'kh', 'ຄ': 'kh', 'ງ': 'ng',
+      'ຈ': 'j', 'ສ': 's', 'ຊ': 's', 'ຍ': 'y',
+      'ດ': 'd', 'ຕ': 't', 'ຖ': 'th', 'ທ': 'th',
+      'ນ': 'n', 'ບ': 'b', 'ປ': 'p', 'ຜ': 'ph',
+      'ຝ': 'f', 'ພ': 'ph', 'ຟ': 'f', 'ມ': 'm',
+      'ຢ': 'y', 'ຣ': 'r', 'ລ': 'l', 'ວ': 'v',
+      'ຫ': 'h', 'ອ': '', 'ຮ': 'h', 'ໜ': 'n', 'ໝ': 'm',
+      'ຫງ': 'ng', 'ຫຍ': 'ny', 'ຫຼ': 'l', 'ຫວ': 'w'
+    };
+
+    const finalMapChat = { 'ກ': 'k', 'ດ': 'd', 'ບ': 'b', 'ງ': 'ng', 'ນ': 'n', 'ມ': 'm', 'ຍ': 'y', 'ວ': 'w' };
+    const finalMapMoh  = { 'ກ': 'k', 'ດ': 't', 'ບ': 'p', 'ງ': 'ng', 'ນ': 'n', 'ມ': 'm', 'ຍ': 'i', 'ວ': 'o' };
+
+    function transliterateWord(word) {
+      if (dictMap[word]) {
+        return styleMode === 'chat' ? dictMap[word].chat : dictMap[word].moh;
+      }
+      if (word === 'ໆ') return '2';
+
+      let w = word.replace(/[\u0EC8-\u0ECD]/g, '');
+      if (!/[\u0E80-\u0EFF]/.test(w)) return word;
+
+      let leadVowel = '';
+      if ('ເແໂໄໃ'.includes(w[0])) {
+        leadVowel = w[0];
+        w = w.slice(1);
+      }
+
+      let init = '';
+      const twoChar = w.slice(0, 2);
+      if (initialMap[twoChar] !== undefined) {
+        init = initialMap[twoChar];
+        w = w.slice(2);
+      } else if (initialMap[w[0]] !== undefined) {
+        init = initialMap[w[0]];
+        if (styleMode === 'moh' && w[0] === 'ຈ') init = 'ch';
+        if (styleMode === 'moh' && w[0] === 'ຍ') init = 'ny';
+        w = w.slice(1);
+      }
+
+      let finalC = '';
+      const fMap = styleMode === 'chat' ? finalMapChat : finalMapMoh;
+      if (w.length > 0 && fMap[w[w.length - 1]] && !(w.length === 1 && w[0] === 'ວ' && leadVowel === '')) {
+        finalC = fMap[w[w.length - 1]];
+        w = w.slice(0, -1);
+      }
+
+      let vowel = '';
+      const uSound = styleMode === 'chat' ? 'u' : 'ou';
+      const aShort = styleMode === 'chat' ? 'u' : 'a';
+      const orSound = styleMode === 'chat' ? 'or' : 'o';
+
+      if (leadVowel === 'ເ') {
+        if (w.includes('ົາ') || w === 'າ') vowel = 'ao';
+        else if (w.includes('ືອ')) vowel = 'uea';
+        else if (w.includes('ີ') || w.includes('ິ')) vowel = 'oe';
+        else if (w.includes('ຍ') || w.includes('ັຍ')) vowel = 'ia';
+        else vowel = 'e';
+      } else if (leadVowel === 'ແ') {
+        vowel = 'ae';
+      } else if (leadVowel === 'ໂ') {
+        vowel = 'o';
+      } else if (leadVowel === 'ໄ' || leadVowel === 'ໃ') {
+        vowel = 'ai';
+      } else {
+        if (w.includes('ົວ') || w.includes('ັວ') || (w === '' && finalC === 'w')) {
+          vowel = 'ua';
+          if (w === '' && finalC === 'w') finalC = '';
+        } else if (w.includes('ຽ')) {
+          vowel = 'ia';
+        } else if (w.includes('ຳ')) {
+          vowel = styleMode === 'chat' ? 'um' : 'am';
+        } else if (w.includes('າ')) {
+          vowel = (styleMode === 'chat' && finalC === 'n') ? 'ar' : 'a';
+        } else if (w.includes('ັ')) {
+          vowel = finalC ? aShort : 'a';
+        } else if (w.includes('ະ')) {
+          vowel = 'a';
+        } else if (w.includes('ິ') || w.includes('ີ')) {
+          vowel = 'i';
+        } else if (w.includes('ຶ') || w.includes('ື')) {
+          vowel = 'ue';
+        } else if (w.includes('ຸ') || w.includes('ູ')) {
+          vowel = uSound;
+        } else if (w.includes('ໍ') || w.includes('ອ')) {
+          vowel = orSound;
+        } else if (w.includes('ົ') || finalC) {
+          vowel = 'o';
+        }
+      }
+
+      return init + vowel + finalC;
+    }
+
+    function laoToKaraoke(text) {
+      if (!text.trim()) return '';
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter('lo', { granularity: 'word' });
+        const segments = Array.from(segmenter.segment(text));
+        return segments
+          .map(s => s.segment.trim())
+          .filter(Boolean)
+          .map(w => transliterateWord(w))
+          .join(' ')
+          .replace(/\s+2/g, '2');
+      }
+      return text.split(/\s+/).map(transliterateWord).join(' ');
+    }
+
+    function romanSyllableToLao(word) {
+      const raw = word.toLowerCase();
+      if (chatSlangToLao[raw]) return chatSlangToLao[raw];
+
+      // แปลง x ท้ายคำเป็น k (แม่กก เช่น hux -> huk) และตัด h ท้ายคำ
+      let w = raw.replace(/x$/, 'k').replace(/h$/, '');
+      if (chatSlangToLao[w]) return chatSlangToLao[w];
+
+      const initRules = [
+        ['kh', 'ຄ'], ['ph', 'ພ'], ['th', 'ທ'], ['ng', 'ງ'], ['ny', 'ຍ'], ['ch', 'ຈ'], ['nh', 'ໜ'],
+        ['k', 'ກ'], ['j', 'ຈ'], ['s', 'ສ'], ['y', 'ຢ'], ['d', 'ດ'], ['t', 'ຕ'],
+        ['n', 'ນ'], ['b', 'ບ'], ['p', 'ປ'], ['f', 'ຟ'], ['m', 'ມ'], ['r', 'ຣ'],
+        ['l', 'ລ'], ['v', 'ວ'], ['w', 'ວ'], ['h', 'ຮ']
+      ];
+      let init = 'ອ';
+      for (const [rom, lao] of initRules) {
+        if (w.startsWith(rom)) {
+          init = lao;
+          w = w.slice(rom.length);
+          break;
+        }
+      }
+
+      const finalRules = [
+        ['ng', 'ງ'], ['k', 'ກ'], ['d', 'ດ'], ['t', 'ດ'], ['b', 'ບ'], ['p', 'ບ'],
+        ['n', 'ນ'], ['m', 'ມ'], ['y', 'ຍ'], ['w', 'ວ']
+      ];
+      let finalC = '';
+      if (w.length > 0) {
+        for (const [rom, lao] of finalRules) {
+          if (w.endsWith(rom) && (w.length > rom.length || init !== 'ອ')) {
+            finalC = lao;
+            w = w.slice(0, -rom.length);
+            break;
+          }
+        }
+      }
+      if (w === '' && finalC) return init + 'ົ' + finalC;
+      if (w === 'ao' || w === 'au') return 'ເ' + init + 'ົາ';
+      if (w === 'ai' || w === 'ay') return 'ໄ' + init;
+      if (w === 'ae') return 'ແ' + init + finalC;
+      if (w === 'ia' || w === 'ie') return finalC ? init + 'ຽ' + finalC : 'ເ' + init + 'ຍ';
+      if (w === 'ua' || (w === 'ou' && finalC)) return finalC ? init + 'ວ' + finalC : init + 'ົວ';
+      if (w === 'uea') return 'ເ' + init + 'ືອ' + finalC;
+      if (w === 'oe') return 'ເ' + init + 'ີ' + finalC;
+      if (w === 'e') return 'ເ' + init + finalC;
+      if (w === 'o') return 'ໂ' + init + finalC;
+      if (w === 'or' || w === 'aw') return init + 'ໍ' + finalC;
+      if (w === 'am' || (w === 'um' && !finalC)) return init + 'ຳ';
+      if (w === 'ar' || w === 'aa' || w === 'a') return init + 'າ' + finalC;
+      if (w === 'ee' || w === 'i') return init + 'ີ' + finalC;
+      if (w === 'ue') return init + 'ື' + finalC;
+      if (w === 'u' && finalC) return init + 'ັ' + finalC;
+      if (w === 'oo' || w === 'ou' || w === 'u') return init + 'ູ' + finalC;
+
+      return word;
+    }
+
+    function karaokeToLao(text) {
+      if (!text.trim()) return '';
+      let result = ' ' + text.toLowerCase() + ' ';
+
+      const sortedWords = [...commonWords].sort((a, b) => b.chat.length - a.chat.length);
+      sortedWords.forEach(item => {
+        [item.chat, item.moh].forEach(k => {
+          if (k.includes(' ')) {
+            const regex = new RegExp('\\b' + k + '\\b', 'gi');
+            result = result.replace(regex, item.lao);
+          }
+        });
+      });
+
+      return result.trim().split(/\s+/).map(token => {
+        if (/[\u0E80-\u0EFF]/.test(token)) return token;
+        const clean = token.replace(/2$/, '');
+        const hasRepeat = token.endsWith('2');
+        const found = commonWords.find(w => w.chat === clean || w.moh === clean);
+        const laoWord = found ? found.lao : romanSyllableToLao(clean);
+        return hasRepeat ? laoWord + 'ໆ' : laoWord;
+      }).join(' ');
+    }
+
+    function getLocalDayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDailyUsage() {
+      try {
+        const saved = localStorage.getItem(USAGE_STORAGE_KEY);
+        if (!saved) return 0;
+        const usage = JSON.parse(saved);
+        if (usage.day !== getLocalDayKey()) return 0;
+        return Number.isInteger(usage.count) && usage.count >= 0 ? usage.count : 0;
+      } catch {
+        document.getElementById('aiAssistStatus').textContent =
+          'ບໍ່ສາມາດອ່ານໂຄຕາໃນ browser ໄດ້. ກະລຸນາເປີດໃຊ້ local storage.';
+        return null;
+      }
+    }
+
+    function renderQuota() {
+      const used = getDailyUsage();
+      const label = document.getElementById('quotaLabel');
+      if (used === null) {
+        label.textContent = 'ກວດໂຄຕາບໍ່ໄດ້ · ກະລຸນາເປີດ local storage';
+        document.getElementById('quotaProgress').style.width = '0%';
+        return;
+      }
+      label.textContent = isDemoPro
+        ? `Pro ໂໝດຕົວຢ່າງ · Chat ຟຣີ ${Math.min(used, FREE_DAILY_LIMIT)} / ${FREE_DAILY_LIMIT} ຄັ້ງ`
+        : `ໃຊ້ແລ້ວ ${Math.min(used, FREE_DAILY_LIMIT)} / ${FREE_DAILY_LIMIT} ຄັ້ງ · Pro ບໍ່ຈຳກັດ`;
+      document.getElementById('quotaProgress').style.width =
+        `${Math.min(used / FREE_DAILY_LIMIT, 1) * 100}%`;
+    }
+
+    function reserveUse() {
+      if (styleMode === 'moh' && !isDemoPro) {
+        openProModal();
+        return null;
+      }
+      if (styleMode === 'moh') return { counted: false };
+
+      const used = getDailyUsage();
+      if (used === null) return null;
+      if (used >= FREE_DAILY_LIMIT) {
+        document.getElementById('aiAssistStatus').textContent = 'ໃຊ້ Chat ຟຣີຄົບ 5 ຄັ້ງແລ້ວ ອັບເກຣດ Pro ເພື່ອໃຊ້ໄດ້ບໍ່ຈຳກັດ.';
+        openProModal();
+        return null;
+      }
+
+      const reservation = { counted: true, day: getLocalDayKey(), count: used + 1 };
+      try {
+        localStorage.setItem(USAGE_STORAGE_KEY, JSON.stringify({
+          day: reservation.day,
+          count: reservation.count
+        }));
+      } catch {
+        document.getElementById('aiAssistStatus').textContent =
+          'ບັນທຶກໂຄຕາບໍ່ສຳເລັດ. ກະລຸນາເປີດ local storage ແລ້ວລອງໃໝ່.';
+        return null;
+      }
+      renderQuota();
+      return reservation;
+    }
+
+    function releaseUse(reservation) {
+      if (!reservation || !reservation.counted) return;
+      try {
+        const saved = JSON.parse(localStorage.getItem(USAGE_STORAGE_KEY) || 'null');
+        if (saved && saved.day === reservation.day && saved.count === reservation.count) {
+          localStorage.setItem(USAGE_STORAGE_KEY, JSON.stringify({
+            day: saved.day,
+            count: Math.max(0, saved.count - 1)
+          }));
+          renderQuota();
+        }
+      } catch {
+        document.getElementById('aiAssistStatus').textContent =
+          'ຄືນໂຄຕາບໍ່ສຳເລັດ. ກະລຸນາໂຫຼດໜ້ານີ້ໃໝ່.';
+      }
+    }
+
+    function renderConversion() {
+      const input = document.getElementById('inputText').value;
+      const outputEl = document.getElementById('outputText');
+      outputEl.textContent = direction === 'lao-to-karaoke' ? laoToKaraoke(input) : karaokeToLao(input);
+    }
+
+    function handleInputChange() {
+      if (aiRequestController) {
+        aiRequestController.abort();
+        aiRequestController = null;
+      }
+      document.getElementById('aiAssistBtn').disabled = false;
+      document.getElementById('aiAssistBtn').textContent = 'AI ຊ່ວຍແປ';
+      document.getElementById('aiAssistStatus').textContent = '';
+      document.getElementById('aiAssistDetails').classList.add('hidden');
+      renderConversion();
+    }
+
+    async function assistWithAi() {
+      const input = document.getElementById('inputText').value.trim();
+      const button = document.getElementById('aiAssistBtn');
+      const status = document.getElementById('aiAssistStatus');
+      const details = document.getElementById('aiAssistDetails');
+      if (!input) {
+        status.textContent = 'ກະລຸນາພິມປະໂຫຍກກ່ອນໃຊ້ AI.';
+        return;
+      }
+
+      const reservation = reserveUse();
+      if (!reservation) return;
+      const controller = new AbortController();
+      aiRequestController = controller;
+      button.disabled = true;
+      button.textContent = 'AI ກຳລັງຄິດ...';
+      status.textContent = 'ກຳລັງວິເຄາະບໍລິບົດ ແລະຄຳສັບ...';
+      details.classList.add('hidden');
+
+      try {
+        const response = await fetch('/api/translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: input, direction, style: styleMode }),
+          signal: controller.signal
+        });
+        let payload;
+        try {
+          payload = await response.json();
+        } catch {
+          throw new Error('AI ສົ່ງຜົນກັບມາບໍ່ຖືກຮູບແບບ.');
+        }
+        if (!response.ok) {
+          throw new Error(payload.error || 'ບໍ່ສາມາດໃຊ້ AI ໄດ້ໃນຂະນະນີ້.');
+        }
+
+        document.getElementById('outputText').textContent = payload.result;
+        document.getElementById('aiMeaning').textContent = payload.meaning;
+        document.getElementById('aiSegmentation').textContent = payload.segmentedLao;
+        document.getElementById('aiNotes').textContent = payload.notes;
+        details.classList.remove('hidden');
+        status.textContent = 'AI ແປສຳເລັດແລ້ວ';
+      } catch (error) {
+        releaseUse(reservation);
+        if (error.name !== 'AbortError') {
+          status.textContent = error.message || 'ເກີດຂໍ້ຜິດພາດ ກະລຸນາລອງໃໝ່.';
+        }
+      } finally {
+        if (aiRequestController === controller) {
+          aiRequestController = null;
+          button.disabled = false;
+          button.textContent = 'AI ຊ່ວຍແປ';
+        }
+      }
+    }
+
+    function setStyle(mode) {
+      if (mode === 'moh' && isDemoPro && styleMode === 'moh') {
+        mode = 'chat';
+      }
+      if (mode === 'moh' && !isDemoPro) {
+        openProModal();
+        return;
+      }
+      styleMode = mode;
+      handleInputChange();
+    }
+
+    function swapDirection() {
+      const inputEl = document.getElementById('inputText');
+      const outputEl = document.getElementById('outputText');
+      const leftLabel = document.getElementById('leftLangLabel');
+      const rightLabel = document.getElementById('rightLangLabel');
+      const inputHint = document.getElementById('inputHint');
+
+      inputEl.value = outputEl.textContent;
+      if (direction === 'lao-to-karaoke') {
+        direction = 'karaoke-to-lao';
+        leftLabel.textContent = 'ຄາລາໂອເກະ (Karaoke)';
+        rightLabel.textContent = 'ພາສາລາວ (Lao)';
+        inputHint.textContent = 'ພິມພາສາຄາລາໂອເກະບ່ອນນີ້...';
+        inputEl.placeholder = 'ຕົວຢ່າງ: sabaidi jao h y u';
+      } else {
+        direction = 'lao-to-karaoke';
+        leftLabel.textContent = 'ພາສາລາວ (Lao)';
+        rightLabel.textContent = 'ຄາລາໂອເກະ (Karaoke)';
+        inputHint.textContent = 'ພິມໂຕໜັງສືລາວບ່ອນນີ້...';
+        inputEl.placeholder = 'ຕົວຢ່າງ: ສະບາຍດີ ເຈົ້າເຮັດຫຍັງຢູ່?';
+      }
+      handleInputChange();
+    }
+
+    function useSample(text) {
+      if (direction !== 'lao-to-karaoke') swapDirection();
+      document.getElementById('inputText').value = text;
+      handleInputChange();
+    }
+
+    function clearText() {
+      document.getElementById('inputText').value = '';
+      handleInputChange();
+    }
+
+    async function pasteText() {
+      try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById('inputText').value = text;
+        handleInputChange();
+      } catch (err) {
+        alert('ກະລຸນາກົດ Ctrl+V ຫຼື ວາງຂໍ້ຄວາມດ້ວຍຕົນເອງ');
+      }
+    }
+
+    function copyResult() {
+      const text = document.getElementById('outputText').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copyBtn');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span>✓ ຄັດລອກແລ້ວ</span>';
+      setTimeout(() => btn.innerHTML = original, 1500);
+    }
+
+    function openProModal() {
+      document.getElementById('paymentStatus').textContent = '';
+      document.getElementById('proModal').classList.remove('hidden');
+    }
+
+    function openAuthModal() {
+      setAuthView('login');
+      document.getElementById('authStatus').textContent = '';
+      renderAuthState();
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function selectPlan(plan) {
+      const plans = {
+        week: { label: 'Pro 1 ອາທິດ · 10,000 ₭' },
+        month: { label: 'Pro 1 ເດືອນ · 25,000 ₭' },
+        year: { label: 'Pro 1 ປີ · 99,000 ₭' }
+      };
+      if (!plans[plan]) return;
+      selectedPlan = plan;
+      document.querySelectorAll('.plan-option').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.plan === plan));
+      });
+      document.getElementById('selectedPlanLabel').textContent = plans[plan].label;
+    }
+
+    function reportDemoPayment() {
+      document.getElementById('paymentStatus').textContent =
+        `Prototype ເທົ່ານັ້ນ: ບໍ່ມີການຮັບເງິນ ຫຼືປົດລັອກ ${selectedPlan} Pro.`;
+    }
+
+    function previewProMode() {
+      isDemoPro = true;
+      renderQuota();
+      closeModal('proModal');
+      setStyle('moh');
+    }
+
+    function setAuthView(view) {
+      authView = view === 'register' ? 'register' : 'login';
+      const registering = authView === 'register';
+      document.getElementById('authTitle').textContent = registering ? 'ສ້າງບັນຊີ' : 'ເຂົ້າລະບົບ';
+      document.getElementById('nameField').classList.toggle('hidden', !registering);
+      document.getElementById('authName').required = registering;
+      document.getElementById('authEmail').required = true;
+      document.getElementById('authSubmit').textContent = registering
+        ? 'ສ້າງບັນຊີດ້ວຍ Google (ຕົວຢ່າງ)'
+        : 'ສືບຕໍ່ດ້ວຍ Google (ຕົວຢ່າງ)';
+      document.getElementById('loginTab').className = registering
+        ? 'flex-1 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-400'
+        : 'flex-1 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold text-black';
+      document.getElementById('registerTab').className = registering
+        ? 'flex-1 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold text-black'
+        : 'flex-1 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-400';
+    }
+
+    function renderAuthState() {
+      const signedIn = Boolean(currentUser);
+      document.getElementById('authFormPanel').classList.toggle('hidden', signedIn);
+      document.getElementById('authSignedInPanel').classList.toggle('hidden', !signedIn);
+      const accountButton = document.getElementById('accountBtn');
+      accountButton.textContent = signedIn ? currentUser.name : 'ເຂົ້າດ້ວຍ Google';
+      accountButton.title = signedIn ? currentUser.email : 'ເຂົ້າລະບົບຕົວຢ່າງດ້ວຍ Google';
+      if (signedIn) {
+        document.getElementById('signedInName').textContent = currentUser.name;
+        document.getElementById('signedInEmail').textContent = currentUser.email;
+      }
+    }
+
+    function restoreDemoUser() {
+      try {
+        const saved = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (saved) {
+          const user = JSON.parse(saved);
+          if (typeof user.name === 'string' && typeof user.email === 'string') {
+            currentUser = user;
+          }
+        }
+      } catch {
+        document.getElementById('authStatus').textContent =
+          'ອ່ານຂໍ້ມູນບັນຊີຕົວຢ່າງບໍ່ສຳເລັດ.';
+      }
+      renderAuthState();
+    }
+
+    function mockSignOut() {
+      try {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+        currentUser = null;
+        renderAuthState();
+        renderAccountPage();
+        renderLeaderboard();
+        document.getElementById('authStatus').textContent = 'ອອກຈາກລະບົບແລ້ວ.';
+      } catch {
+        document.getElementById('authStatus').textContent =
+          'ອອກຈາກລະບົບບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.';
+      }
+    }
+
+    function showPage(page) {
+      const pageElement = document.getElementById(`${page}Page`);
+      if (!pageElement) return;
+      if (page !== 'games' && gameTimerId !== null) finishTypingGame('ຢຸດເກມເມື່ອອອກຈາກໜ້າ');
+
+      document.querySelectorAll('.app-page').forEach(section => section.classList.add('hidden'));
+      pageElement.classList.remove('hidden');
+      document.querySelectorAll('[data-page]').forEach(button => {
+        const active = button.dataset.page === page;
+        button.classList.toggle('nav-active', active && button.classList.contains('nav-item'));
+        if (button.classList.contains('nav-item')) {
+          button.setAttribute('aria-current', active ? 'page' : 'false');
+        }
+      });
+      document.getElementById('proNavBtn').classList.toggle('bg-yellow-400', page === 'pro');
+      document.getElementById('proNavBtn').classList.toggle('text-black', page === 'pro');
+
+      if (page === 'learn') {
+        renderFlashcard();
+        renderLearningStats();
+        renderCourseLesson();
+      } else if (page === 'games') {
+        renderGameBest();
+      } else if (page === 'ranking') {
+        renderLeaderboard();
+      } else if (page === 'account') {
+        renderAccountPage();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getCompletedLessons() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LEARN_PROGRESS_KEY) || '[]');
+        return Array.isArray(saved) ? saved.filter(item => typeof item === 'string') : [];
+      } catch {
+        document.getElementById('flashcardStatus').textContent =
+          'ອ່ານຂໍ້ມູນຄວາມຄືບໜ້າບໍ່ສຳເລັດ.';
+        return [];
+      }
+    }
+
+    function getLearnPoints() {
+      try {
+        const points = Number(localStorage.getItem(LEARN_POINTS_KEY) || 0);
+        return Number.isFinite(points) && points > 0 ? points : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function addLearnPoint() {
+      try {
+        const points = getLearnPoints() + 1;
+        localStorage.setItem(LEARN_POINTS_KEY, String(points));
+        renderLearningStats();
+        return true;
+      } catch {
+        document.getElementById('quizStatus').textContent =
+          'ບັນທຶກຄະແນນຝຶກບໍ່ສຳເລັດ.';
+        return false;
+      }
+    }
+
+    function renderLearningStats() {
+      document.getElementById('learnProgressStat').textContent = String(getCompletedLessons().length);
+      document.getElementById('learnScoreStat').textContent = String(getLearnPoints());
+    }
+
+    function renderCourseLesson() {
+      const lesson = courseLessons[courseLessonIndex];
+      const completed = new Set(getCompletedLessons());
+      const completedCount = courseLessons.filter(item => completed.has(item.id)).length;
+      const progressPercent = completedCount / courseLessons.length * 100;
+      document.getElementById('courseProgressLabel').textContent =
+        `${completedCount} / ${courseLessons.length} ບົດຮຽນ`;
+      document.getElementById('courseProgressFill').style.width = `${progressPercent}%`;
+
+      const navigation = document.getElementById('courseLessonNav');
+      navigation.replaceChildren();
+      courseLessons.forEach((item, index) => {
+        const unlocked = index === 0 || completed.has(courseLessons[index - 1].id);
+        const done = completed.has(item.id);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.disabled = !unlocked;
+        button.className = 'guide-detail-card rounded-xl p-3 text-left text-sm transition hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-40';
+        button.setAttribute('aria-current', index === courseLessonIndex ? 'step' : 'false');
+        button.textContent = `${done ? '✓ ' : ''}${item.title}${unlocked ? '' : ' · 🔒'}`;
+        button.addEventListener('click', () => selectCourseLesson(index));
+        navigation.appendChild(button);
+      });
+
+      document.getElementById('courseLessonNumber').textContent =
+        `ບົດຮຽນ ${courseLessonIndex + 1} / ${courseLessons.length}`;
+      document.getElementById('courseLessonTitle').textContent = lesson.title;
+      document.getElementById('courseLessonIntro').textContent = lesson.intro;
+      document.getElementById('courseLessonPrompt').textContent = lesson.prompt;
+      document.getElementById('courseAnswer').value = '';
+      document.getElementById('courseFeedback').textContent = completed.has(lesson.id)
+        ? 'ບົດນີ້ຜ່ານແລ້ວ. ຈະຝຶກຊ້ຳ ຫຼືໄປບົດຕໍ່ໄປກໍໄດ້.'
+        : '';
+      document.getElementById('courseCheckBtn').textContent =
+        completed.has(lesson.id) ? 'ຝຶກຊ້ຳ' : 'ກວດຄຳຕອບ';
+      document.getElementById('courseNextBtn').classList.toggle(
+        'hidden',
+        !completed.has(lesson.id) || courseLessonIndex === courseLessons.length - 1
+      );
+
+      const words = document.getElementById('courseLessonWords');
+      words.replaceChildren();
+      lesson.words.forEach(word => {
+        const card = document.createElement('div');
+        card.className = 'guide-detail-card rounded-xl p-3';
+        const lao = document.createElement('p');
+        lao.className = 'font-semibold';
+        lao.textContent = word.lao;
+        const roman = document.createElement('p');
+        roman.className = 'mt-1 text-sm';
+        roman.textContent = word.roman;
+        const note = document.createElement('p');
+        note.className = 'mt-1 text-xs';
+        note.textContent = word.note;
+        card.append(lao, roman, note);
+        words.appendChild(card);
+      });
+    }
+
+    function selectCourseLesson(index) {
+      if (!Number.isInteger(index) || index < 0 || index >= courseLessons.length) return;
+      const completed = new Set(getCompletedLessons());
+      if (index > 0 && !completed.has(courseLessons[index - 1].id)) return;
+      courseLessonIndex = index;
+      renderCourseLesson();
+    }
+
+    function checkCourseAnswer() {
+      const lesson = courseLessons[courseLessonIndex];
+      const answer = document.getElementById('courseAnswer').value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const feedback = document.getElementById('courseFeedback');
+      if (!answer) {
+        feedback.textContent = 'ພິມຄຳຕອບກ່ອນ ແລ້ວກົດກວດຄຳຕອບ.';
+        return;
+      }
+      if (answer !== lesson.answer) {
+        feedback.textContent = `ຍັງບໍ່ຖືກ. ຄຳຕອບຕົວຢ່າງແມ່ນ “${lesson.answer}” ລອງພິມອີກຄັ້ງ.`;
+        return;
+      }
+
+      const completed = new Set(getCompletedLessons());
+      const isNewCompletion = !completed.has(lesson.id);
+      completed.add(lesson.id);
+      try {
+        localStorage.setItem(LEARN_PROGRESS_KEY, JSON.stringify(Array.from(completed)));
+      } catch {
+        feedback.textContent = 'ບັນທຶກຄວາມຄືບໜ້າບໍ່ສຳເລັດ. ກະລຸນາເປີດໃຊ້ local storage ແລ້ວລອງໃໝ່.';
+        return;
+      }
+
+      const pointSaved = !isNewCompletion || addLearnPoint();
+      renderLearningStats();
+      renderCourseLesson();
+      const message = courseLessonIndex === courseLessons.length - 1
+        ? 'ຖືກແລ້ວ! ຈົບຫຼັກສູດພື້ນຖານແລ້ວ.'
+        : 'ຖືກແລ້ວ! ບົດຕໍ່ໄປເປີດແລ້ວ.';
+      feedback.textContent = pointSaved ? message : `${message} ແຕ່ບັນທຶກຄະແນນບໍ່ສຳເລັດ.`;
+    }
+
+    function nextCourseLesson() {
+      const completed = new Set(getCompletedLessons());
+      if (!completed.has(courseLessons[courseLessonIndex].id) || courseLessonIndex >= courseLessons.length - 1) return;
+      courseLessonIndex += 1;
+      renderCourseLesson();
+      document.getElementById('courseAnswer').focus();
+    }
+
+    function setLearnMode(mode) {
+      const panels = {
+        flashcards: 'flashcardPanel',
+        quiz: 'quizPanel',
+        typing: 'lessonTypingPanel'
+      };
+      if (!panels[mode]) return;
+      Object.keys(panels).forEach(key => {
+        document.getElementById(panels[key]).classList.toggle('hidden', key !== mode);
+        const tab = document.getElementById(`learn${key === 'flashcards' ? 'Flashcard' : key === 'quiz' ? 'Quiz' : 'Typing'}Tab`);
+        tab.classList.toggle('learn-tab-active', key === mode);
+        tab.setAttribute('aria-selected', String(key === mode));
+      });
+      if (mode === 'flashcards') renderFlashcard();
+      if (mode === 'quiz') nextQuizQuestion();
+      if (mode === 'typing') renderLessonTypingPrompt();
+    }
+
+    function renderFlashcard() {
+      const word = practiceWords[flashcardIndex];
+      document.getElementById('flashcardPosition').textContent = `ບັດ ${flashcardIndex + 1} / ${practiceWords.length}`;
+      document.getElementById('flashcardLabel').textContent = flashcardFlipped ? 'ຄາລາໂອເກະ' : 'ພາສາລາວ';
+      document.getElementById('flashcardText').textContent = flashcardFlipped ? word.roman : word.lao;
+    }
+
+    function flipFlashcard() {
+      flashcardFlipped = !flashcardFlipped;
+      renderFlashcard();
+    }
+
+    function moveFlashcard(offset) {
+      flashcardIndex = (flashcardIndex + offset + practiceWords.length) % practiceWords.length;
+      flashcardFlipped = false;
+      document.getElementById('flashcardStatus').textContent = '';
+      renderFlashcard();
+    }
+
+    function speakFlashcard() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('flashcardStatus').textContent = 'browser ນີ້ບໍ່ຮອງຮັບການອ່ານສຽງ.';
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(practiceWords[flashcardIndex].lao);
+      utterance.lang = 'lo-LA';
+      utterance.onerror = () => {
+        document.getElementById('flashcardStatus').textContent = 'ບໍ່ພົບສຽງພາສາລາວໃນ browser ນີ້.';
+      };
+      speechSynthesis.speak(utterance);
+      document.getElementById('flashcardStatus').textContent = 'ກຳລັງລອງອ່ານສຽງດ້ວຍ voice ທີ່ມີໃນ browser.';
+    }
+
+    function completeLesson() {
+      const completed = new Set(getCompletedLessons());
+      completed.add('starter-vocabulary');
+      try {
+        localStorage.setItem(LEARN_PROGRESS_KEY, JSON.stringify(Array.from(completed)));
+        document.getElementById('flashcardStatus').textContent = 'ບັນທຶກບົດຮຽນສຳເລັດແລ້ວ.';
+        renderLearningStats();
+      } catch {
+        document.getElementById('flashcardStatus').textContent = 'ບັນທຶກບົດຮຽນບໍ່ສຳເລັດ.';
+      }
+    }
+
+    function nextQuizQuestion() {
+      quizWordIndex = Math.floor(Math.random() * practiceWords.length);
+      const word = practiceWords[quizWordIndex];
+      document.getElementById('quizQuestion').textContent = `ຄຳວ່າ ${word.lao} ຂຽນແບບພິມລົມແນວໃດ?`;
+      document.getElementById('quizStatus').textContent = '';
+      const correct = word.roman;
+      const choices = new Set([correct]);
+      while (choices.size < Math.min(4, practiceWords.length)) {
+        choices.add(practiceWords[Math.floor(Math.random() * practiceWords.length)].roman);
+      }
+      const answers = document.getElementById('quizAnswers');
+      answers.replaceChildren();
+      Array.from(choices).sort(() => Math.random() - .5).forEach(answer => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'rounded-xl border border-yellow-400/15 bg-black/30 p-4 text-left text-white hover:border-yellow-400';
+        button.textContent = answer;
+        button.addEventListener('click', () => checkQuizAnswer(button, answer === correct));
+        answers.appendChild(button);
+      });
+    }
+
+    function checkQuizAnswer(button, isCorrect) {
+      const answers = document.getElementById('quizAnswers');
+      answers.querySelectorAll('button').forEach(item => { item.disabled = true; });
+      if (isCorrect) {
+        button.classList.add('border-yellow-400', 'bg-yellow-400/10');
+        quizCorrectCount += 1;
+        addLearnPoint();
+        document.getElementById('quizStatus').textContent = `ຖືກແລ້ວ! ຕອບຖືກ ${quizCorrectCount} ຂໍ້.`;
+      } else {
+        button.classList.add('border-red-500');
+        document.getElementById('quizStatus').textContent = 'ຍັງບໍ່ຖືກ. ກົດຂໍ້ຕໍ່ໄປເພື່ອລອງອີກຄັ້ງ.';
+      }
+    }
+
+    function renderLessonTypingPrompt() {
+      document.getElementById('typingLaoPrompt').textContent = practiceWords[lessonTypingIndex].lao;
+      document.getElementById('lessonTypingAnswer').value = '';
+      document.getElementById('lessonTypingStatus').textContent = '';
+    }
+
+    function checkLessonTyping() {
+      const answer = document.getElementById('lessonTypingAnswer').value.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (answer === practiceWords[lessonTypingIndex].roman) {
+        addLearnPoint();
+        document.getElementById('lessonTypingStatus').textContent = 'ຖືກແລ້ວ! ໄປຄຳຕໍ່ໄປ.';
+        lessonTypingIndex = (lessonTypingIndex + 1) % practiceWords.length;
+        document.getElementById('typingLaoPrompt').textContent = practiceWords[lessonTypingIndex].lao;
+        document.getElementById('lessonTypingAnswer').value = '';
+      } else {
+        document.getElementById('lessonTypingStatus').textContent = 'ຍັງບໍ່ກົງ. ກວດການສະກົດ ແລະລອງອີກຄັ້ງ.';
+      }
+    }
+
+    function readGameBest() {
+      const best = Number(localStorage.getItem(GAME_BEST_KEY) || 0);
+      if (!Number.isFinite(best) || best < 0) throw new Error('Invalid saved game score');
+      return best;
+    }
+
+    function renderGameBest() {
+      try {
+        document.getElementById('gameBest').textContent = `ສະຖິຕິສູງສຸດ: ${readGameBest()}`;
+      } catch {
+        document.getElementById('gameBest').textContent = 'ອ່ານສະຖິຕິບໍ່ໄດ້';
+        document.getElementById('gameStatus').textContent =
+          'ອ່ານສະຖິຕິເກມບໍ່ສຳເລັດ. ກະລຸນາເປີດໃຊ້ local storage.';
+      }
+    }
+
+    function startTypingGame() {
+      if (gameTimerId !== null) clearInterval(gameTimerId);
+      gameSeconds = 30;
+      gameScore = 0;
+      gameWordIndex = Math.floor(Math.random() * practiceWords.length);
+      document.getElementById('gameTimer').textContent = String(gameSeconds);
+      document.getElementById('gameScore').textContent = '0';
+      document.getElementById('gameAnswer').value = '';
+      document.getElementById('gameAnswer').disabled = false;
+      document.getElementById('gameLaoPrompt').textContent = practiceWords[gameWordIndex].lao;
+      document.getElementById('gameStatus').textContent = 'ເລີ່ມແລ້ວ! ພິມຄຳອ່ານ.';
+      document.getElementById('gameAnswer').focus();
+      gameTimerId = setInterval(() => {
+        gameSeconds -= 1;
+        document.getElementById('gameTimer').textContent = String(gameSeconds);
+        if (gameSeconds <= 0) finishTypingGame('ໝົດເວລາ!');
+      }, 1000);
+    }
+
+    function handleGameTyping() {
+      if (gameTimerId === null) return;
+      const answer = document.getElementById('gameAnswer').value.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (answer !== practiceWords[gameWordIndex].roman) return;
+      gameScore += 1;
+      document.getElementById('gameScore').textContent = String(gameScore);
+      gameWordIndex = (gameWordIndex + 1) % practiceWords.length;
+      document.getElementById('gameLaoPrompt').textContent = practiceWords[gameWordIndex].lao;
+      document.getElementById('gameAnswer').value = '';
+    }
+
+    function finishTypingGame(message) {
+      if (gameTimerId !== null) {
+        clearInterval(gameTimerId);
+        gameTimerId = null;
+      }
+      document.getElementById('gameAnswer').disabled = true;
+      document.getElementById('gameStatus').textContent = `${message} ຄະແນນຂອງທ່ານ: ${gameScore}`;
+      try {
+        const best = Math.max(gameScore, readGameBest());
+        localStorage.setItem(GAME_BEST_KEY, String(best));
+        renderGameBest();
+        renderLeaderboard();
+      } catch {
+        document.getElementById('gameStatus').textContent += ' ແຕ່ບັນທຶກສະຖິຕິບໍ່ສຳເລັດ.';
+      }
+    }
+
+    function renderLeaderboard() {
+      const entries = [
+        { name: 'Learner A', score: 42 },
+        { name: 'Learner B', score: 35 },
+        { name: 'Learner C', score: 27 },
+        { name: 'Learner D', score: 18 }
+      ];
+      const status = document.getElementById('leaderboardStatus');
+      status.textContent = '';
+      if (currentUser) {
+        try {
+          entries.push({ name: currentUser.name, score: getLearnPoints() + readGameBest(), personal: true });
+        } catch {
+          status.textContent = 'ອ່ານຄະແນນຂອງບັນຊີນີ້ບໍ່ສຳເລັດ. ກະລຸນາເປີດໃຊ້ local storage.';
+        }
+      }
+      entries.sort((a, b) => b.score - a.score);
+      const list = document.getElementById('leaderboardList');
+      list.replaceChildren();
+      entries.forEach((entry, index) => {
+        const item = document.createElement('li');
+        item.className = 'flex items-center justify-between rounded-xl border border-yellow-400/10 bg-black/30 p-4';
+        const identity = document.createElement('span');
+        identity.className = 'flex items-center gap-3 text-white';
+        const rank = document.createElement('strong');
+        rank.className = 'text-yellow-300';
+        rank.textContent = String(index + 1).padStart(2, '0');
+        const name = document.createElement('span');
+        name.textContent = entry.personal ? `${entry.name} (ທ່ານ)` : entry.name;
+        identity.append(rank, name);
+        const score = document.createElement('strong');
+        score.className = 'text-zinc-300';
+        score.textContent = `${entry.score} ຄະແນນ`;
+        item.append(identity, score);
+        list.appendChild(item);
+      });
+    }
+
+    function renderAccountPage() {
+      const signedIn = Boolean(currentUser);
+      document.getElementById('accountPageSignedIn').classList.toggle('hidden', !signedIn);
+      document.getElementById('accountPageSignedOut').classList.toggle('hidden', signedIn);
+      if (!signedIn) return;
+      document.getElementById('accountPageName').textContent = currentUser.name;
+      document.getElementById('accountPageEmail').textContent = currentUser.email;
+      const used = getDailyUsage();
+      document.getElementById('accountDailyUsage').textContent =
+        `${used === null ? '?' : Math.min(used, FREE_DAILY_LIMIT)} / ${FREE_DAILY_LIMIT}`;
+      document.getElementById('accountLessonCount').textContent = String(getCompletedLessons().length);
+    }
+
+    function toggleSnow() {
+      const enabled = document.body.classList.toggle('snow-on');
+      document.getElementById('snowToggleBtn').setAttribute('aria-pressed', String(enabled));
+      try {
+        localStorage.setItem('lao-kalaoke-snow-v1', enabled ? '1' : '0');
+      } catch {
+        document.getElementById('aiAssistStatus').textContent = 'ບັນທຶກຄ່າຫິມະບໍ່ສຳເລັດ.';
+      }
+    }
+
+    function restoreSnowSetting() {
+      try {
+        const enabled = localStorage.getItem('lao-kalaoke-snow-v1') === '1';
+        document.body.classList.toggle('snow-on', enabled);
+        document.getElementById('snowToggleBtn').setAttribute('aria-pressed', String(enabled));
+      } catch {
+        document.getElementById('aiAssistStatus').textContent = 'ອ່ານຄ່າຫິມະຈາກ browser ບໍ່ສຳເລັດ.';
+      }
+    }
+
+    document.getElementById('coursePracticeForm').addEventListener('submit', event => {
+      event.preventDefault();
+      checkCourseAnswer();
+    });
+
+    document.getElementById('authForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const name = document.getElementById('authName').value.trim();
+      const status = document.getElementById('authStatus');
+      if (authView === 'register' && !name) {
+        status.textContent = 'ກະລຸນາພິມຊື່ທີ່ສະແດງ.';
+        return;
+      }
+
+      try {
+        if (authView === 'register') {
+          currentUser = { name, email };
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(currentUser));
+        } else {
+          const saved = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || 'null');
+          if (!saved || saved.email !== email) {
+            status.textContent = 'ບໍ່ພົບບັນຊີຕົວຢ່າງນີ້. ກະລຸນາສ້າງບັນຊີກ່ອນ.';
+            return;
+          }
+          currentUser = saved;
+        }
+        renderAuthState();
+        renderAccountPage();
+        renderLeaderboard();
+        document.getElementById('authForm').reset();
+        status.textContent = 'ເຂົ້າລະບົບຕົວຢ່າງສຳເລັດ.';
+      } catch {
+        currentUser = null;
+        status.textContent = 'ບັນທຶກບັນຊີຕົວຢ່າງບໍ່ສຳເລັດ. ກະລຸນາເປີດ local storage.';
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeModal('proModal');
+        closeModal('authModal');
+      }
+    });
+
+    restoreDemoUser();
+    renderQuota();
+    renderCourseLesson();
+    renderFlashcard();
+    nextQuizQuestion();
+    renderGameBest();
+    renderLeaderboard();
+    renderAccountPage();
+    restoreSnowSetting();
+  </script>
+</body>
+</html>
