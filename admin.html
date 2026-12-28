@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lao Kalaoke AI | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: 'Noto Sans Lao', 'Noto Sans', sans-serif;
+      color: #fff;
+      background: #07080b;
+      --panel: rgba(14, 35, 64, .9);
+      --panel-raised: rgba(5, 20, 42, .72);
+      --gold: #e8bf62;
+      --muted: #a8b7cc;
+      --border: rgba(148, 163, 184, .2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem 1rem;
+      background:
+        radial-gradient(ellipse at 10% -10%, rgba(10, 64, 124, .2), transparent 42%),
+        #07080b;
+    }
+
+    main {
+      width: min(100%, 46rem);
+      margin: 5vh auto;
+      padding: clamp(1.25rem, 5vw, 2rem);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      background: var(--panel);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+    }
+
+    h1 { margin: 0; font-size: 1.6rem; }
+    p { line-height: 1.7; }
+    .muted { color: var(--muted); }
+    .eyebrow { color: var(--gold); font-size: .75rem; letter-spacing: .16em; }
+    .field { display: grid; gap: .5rem; margin-top: 1.25rem; }
+    label { font-size: .9rem; font-weight: 600; }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(148, 163, 184, .3);
+      border-radius: .75rem;
+      padding: .8rem .9rem;
+      background: var(--panel-raised);
+      color: #fff;
+      font: inherit;
+    }
+
+    textarea { min-height: 6rem; resize: vertical; font-family: 'Noto Sans', monospace; }
+    input[type="file"] { padding: .6rem; font-size: .82rem; }
+
+    button {
+      border: 1px solid rgba(232, 191, 98, .35);
+      border-radius: .75rem;
+      padding: .75rem 1rem;
+      background: var(--gold);
+      color: #07182e;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled { cursor: not-allowed; opacity: .5; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .notice {
+      margin-top: 1.25rem;
+      padding: .9rem 1rem;
+      border: 1px solid rgba(232, 191, 98, .2);
+      border-radius: .75rem;
+      background: rgba(232, 191, 98, .06);
+      color: #d6deea;
+      font-size: .82rem;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+    .status { min-height: 1.5rem; color: var(--gold); font-size: .9rem; }
+    .qr-settings {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .qr-settings h2 { margin: 0; font-size: 1.15rem; }
+    .qr-grid { display: grid; gap: 1rem; margin-top: 1rem; }
+    .qr-card {
+      min-width: 0;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--panel-raised);
+    }
+    .qr-preview {
+      display: block;
+      width: 9rem;
+      height: 9rem;
+      margin-top: .75rem;
+      padding: .35rem;
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      background: #fff;
+      object-fit: contain;
+    }
+    @media (min-width: 48rem) {
+      .qr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">LAO KALAOKE AI · PRIVATE ADMIN</p>
+    <h1>ຈັດການລະຫັດ Pro</h1>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="adminPassword">ລະຫັດຜ່ານແອັດມິນ</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="actions">
+        <button type="submit">ເຂົ້າໜ້າຈັດການ</button>
+      </div>
+      <p id="loginStatus" class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="adminPanel" hidden>
+      <p class="notice">
+        ໄຟລ໌ນີ້ມີ private signing key ແລະລະຫັດຜ່ານທີ່ອ່ານໄດ້ຈາກ source. ໃຊ້ໄຟລ໌ນີ້ໃນເຄື່ອງແອັດມິນເທົ່ານັ້ນ ແລະຢ່າອັບໂຫຼດ admin.html ຂຶ້ນເວັບສາທາລະນະ.
+      </p>
+      <div class="field">
+        <label for="packageDays">ເລືອກແພັກເກດ</label>
+        <select id="packageDays">
+          <option value="7">7 ມື້ · 10,000 ₭</option>
+          <option value="30">30 ມື້ · 25,000 ₭</option>
+          <option value="365">365 ມື້ · 99,000 ₭</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="generateCodeBtn" type="button">ສ້າງລະຫັດ</button>
+      </div>
+      <div class="field">
+        <label for="generatedCode">ລະຫັດສຳລັບສົ່ງໃຫ້ລູກຄ້າ</label>
+        <textarea id="generatedCode" readonly placeholder="ລະຫັດທີ່ສ້າງຈະສະແດງຢູ່ນີ້"></textarea>
+      </div>
+      <p id="expiryLabel" class="muted"></p>
+      <div class="actions">
+        <button id="copyCodeBtn" type="button" disabled>ຄັດລອກລະຫັດ</button>
+      </div>
+
+      <section class="qr-settings" aria-labelledby="qrSettingsTitle">
+        <h2 id="qrSettingsTitle">ຕັ້ງຄ່າຮູບ QR ຊຳລະເງິນ (BCEL One / LAO QR)</h2>
+        <p class="muted">ເລືອກຮູບ QR ຂອງແຕ່ລະແພັກເກດ. ລະບົບຈະຫຍໍ້ຮູບໃຫ້ດ້ານຍາວບໍ່ເກີນ 500px ແລະບັນທຶກໃນ browser ນີ້.</p>
+        <p class="notice">ຮູບ QR ໃນ localStorage ຈະເຫັນໄດ້ສະເພາະ browser ແລະເວັບໄຊຕ໌ (origin) ດຽວກັນ. ບໍ່ໄດ້ຊິງຄ໌ໄປຫາ browser ຂອງລູກຄ້າຄົນອື່ນ.</p>
+        <div class="qr-grid">
+          <div class="qr-card">
+            <label for="qrWeekFile">7 ມື້ · 10,000 ₭</label>
+            <input id="qrWeekFile" data-plan="week" type="file" accept="image/*">
+            <img id="qrWeekPreview" class="qr-preview" alt="ຕົວຢ່າງ QR ແພັກເກດ 7 ມື້" hidden>
+            <p id="qrWeekStatus" class="status" role="status" aria-live="polite">ຍັງບໍ່ມີຮູບ QR.</p>
+          </div>
+          <div class="qr-card">
+            <label for="qrMonthFile">30 ມື້ · 25,000 ₭</label>
+            <input id="qrMonthFile" data-plan="month" type="file" accept="image/*">
+            <img id="qrMonthPreview" class="qr-preview" alt="ຕົວຢ່າງ QR ແພັກເກດ 30 ມື້" hidden>
+            <p id="qrMonthStatus" class="status" role="status" aria-live="polite">ຍັງບໍ່ມີຮູບ QR.</p>
+          </div>
+          <div class="qr-card">
+            <label for="qrYearFile">1 ປີ · 99,000 ₭</label>
+            <input id="qrYearFile" data-plan="year" type="file" accept="image/*">
+            <img id="qrYearPreview" class="qr-preview" alt="ຕົວຢ່າງ QR ແພັກເກດ 1 ປີ" hidden>
+            <p id="qrYearStatus" class="status" role="status" aria-live="polite">ຍັງບໍ່ມີຮູບ QR.</p>
+          </div>
+        </div>
+      </section>
+      <p id="adminStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script>
+    const ADMIN_PASSWORD = 'dosem2026';
+    const ADMIN_PRIVATE_KEY = {"kty":"EC","crv":"P-256","x":"CuBPMpxB-jS-JiLneGpEgKWK93mTlU4Binixr1lpjXw","y":"TRs77c6C9hfh44ysbfk3acn9skWK8LtXDzjcnKn-45o","d":"_cgVGF02bHGzo-cpeSKPZe3bOkmn8nvA0yNHYahWI5w","ext":true,"key_ops":["sign"]};
+    const QR_IMAGES_STORAGE_KEY = 'lao-kalaoke-pro-qr-images-v1';
+    const QR_UPLOADS = {
+      week: { previewId: 'qrWeekPreview', statusId: 'qrWeekStatus' },
+      month: { previewId: 'qrMonthPreview', statusId: 'qrMonthStatus' },
+      year: { previewId: 'qrYearPreview', statusId: 'qrYearStatus' }
+    };
+    let generatedCode = '';
+
+    function readSavedQrImages() {
+      const saved = localStorage.getItem(QR_IMAGES_STORAGE_KEY);
+      if (saved === null) return {};
+      const images = JSON.parse(saved);
+      if (!images || typeof images !== 'object' || Array.isArray(images)) {
+        throw new Error('Invalid QR settings');
+      }
+      return images;
+    }
+
+    function setQrPreview(plan, dataUrl) {
+      const upload = QR_UPLOADS[plan];
+      const preview = document.getElementById(upload.previewId);
+      preview.src = dataUrl;
+      preview.hidden = false;
+      document.getElementById(upload.statusId).textContent = 'ບັນທຶກຮູບ QR ແລ້ວ.';
+    }
+
+    function restoreQrPreviews() {
+      try {
+        const images = readSavedQrImages();
+        Object.keys(QR_UPLOADS).forEach(plan => {
+          const image = images[plan];
+          if (typeof image === 'string' && image.startsWith('data:image/png;base64,')) {
+            setQrPreview(plan, image);
+          }
+        });
+      } catch {
+        Object.keys(QR_UPLOADS).forEach(plan => {
+          document.getElementById(QR_UPLOADS[plan].statusId).textContent =
+            'ອ່ານຄ່າ QR ທີ່ບັນທຶກໄວ້ບໍ່ສຳເລັດ.';
+        });
+      }
+    }
+
+    function resizeQrImage(file) {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const image = new Image();
+        const releaseUrl = () => URL.revokeObjectURL(objectUrl);
+        image.onload = () => {
+          try {
+            const longestSide = Math.max(image.naturalWidth, image.naturalHeight);
+            if (!longestSide) throw new Error('ຮູບທີ່ເລືອກອ່ານບໍ່ໄດ້.');
+            const scale = Math.min(1, 500 / longestSide);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            const context = canvas.getContext('2d');
+            if (!context) throw new Error('browser ບໍ່ຮອງຮັບການປັບຂະໜາດຮູບ.');
+            context.fillStyle = '#fff';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/png'));
+          } catch (error) {
+            reject(error);
+          } finally {
+            releaseUrl();
+          }
+        };
+        image.onerror = () => {
+          releaseUrl();
+          reject(new Error('ອ່ານໄຟລ໌ຮູບບໍ່ສຳເລັດ.'));
+        };
+        image.src = objectUrl;
+      });
+    }
+
+    async function handleQrUpload(event) {
+      const input = event.currentTarget;
+      const plan = input.dataset.plan;
+      const status = document.getElementById(QR_UPLOADS[plan].statusId);
+      const file = input.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        status.textContent = 'ກະລຸນາເລືອກໄຟລ໌ຮູບພາບ.';
+        input.value = '';
+        return;
+      }
+
+      input.disabled = true;
+      status.textContent = 'ກຳລັງຫຍໍ້ ແລະບັນທຶກຮູບ...';
+      try {
+        const dataUrl = await resizeQrImage(file);
+        const images = readSavedQrImages();
+        images[plan] = dataUrl;
+        localStorage.setItem(QR_IMAGES_STORAGE_KEY, JSON.stringify(images));
+        setQrPreview(plan, dataUrl);
+      } catch (error) {
+        status.textContent = error.name === 'QuotaExceededError'
+          ? 'ພື້ນທີ່ localStorage ເຕັມ. ລອງໃຊ້ຮູບທີ່ນ້ອຍລົງ.'
+          : error.message || 'ບັນທຶກຮູບ QR ບໍ່ສຳເລັດ.';
+      } finally {
+        input.disabled = false;
+        input.value = '';
+      }
+    }
+
+    function getLaosDateParts(date = new Date()) {
+      return new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Vientiane',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(date).reduce((values, part) => {
+        values[part.type] = part.value;
+        return values;
+      }, {});
+    }
+
+    function getExpiryDate(days) {
+      const today = getLaosDateParts();
+      const expiry = new Date(Date.UTC(
+        Number(today.year),
+        Number(today.month) - 1,
+        Number(today.day) + days
+      ));
+      return `${expiry.getUTCFullYear()}${String(expiry.getUTCMonth() + 1).padStart(2, '0')}${String(expiry.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function bytesToBase64Url(bytes) {
+      let binary = '';
+      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function formatExpiry(expiresOn) {
+      return `${expiresOn.slice(6, 8)}/${expiresOn.slice(4, 6)}/${expiresOn.slice(0, 4)}`;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const password = document.getElementById('adminPassword').value;
+      const status = document.getElementById('loginStatus');
+      if (password !== ADMIN_PASSWORD) {
+        status.textContent = 'ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ.';
+        return;
+      }
+      document.getElementById('loginForm').hidden = true;
+      document.getElementById('adminPanel').hidden = false;
+      restoreQrPreviews();
+      status.textContent = '';
+    });
+
+    document.querySelectorAll('input[type="file"][data-plan]').forEach(input => {
+      input.addEventListener('change', handleQrUpload);
+    });
+
+    document.getElementById('generateCodeBtn').addEventListener('click', async () => {
+      const button = document.getElementById('generateCodeBtn');
+      const status = document.getElementById('adminStatus');
+      const days = Number(document.getElementById('packageDays').value);
+      if (![7, 30, 365].includes(days)) {
+        status.textContent = 'ແພັກເກດບໍ່ຖືກຕ້ອງ.';
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = 'ກຳລັງສ້າງລະຫັດ...';
+      try {
+        const expiresOn = getExpiryDate(days);
+        const privateKey = await crypto.subtle.importKey(
+          'jwk',
+          ADMIN_PRIVATE_KEY,
+          { name: 'ECDSA', namedCurve: 'P-256' },
+          false,
+          ['sign']
+        );
+        const payload = new TextEncoder().encode(`PRO|${days}|${expiresOn}`);
+        const signature = new Uint8Array(await crypto.subtle.sign(
+          { name: 'ECDSA', hash: 'SHA-256' },
+          privateKey,
+          payload
+        ));
+        generatedCode = `PRO-${days}-${expiresOn}-${bytesToBase64Url(signature)}`;
+        document.getElementById('generatedCode').value = generatedCode;
+        document.getElementById('expiryLabel').textContent =
+          `ໝົດອາຍຸວັນ ${formatExpiry(expiresOn)} · ນັບວັນຕາມເວລາລາວ`;
+        document.getElementById('copyCodeBtn').disabled = false;
+        status.textContent = 'ສ້າງລະຫັດສຳເລັດ.';
+      } catch {
+        generatedCode = '';
+        document.getElementById('generatedCode').value = '';
+        document.getElementById('copyCodeBtn').disabled = true;
+        status.textContent = 'ສ້າງລະຫັດບໍ່ສຳເລັດ. ກວດວ່າ browser ຮອງຮັບ Web Crypto ແລະເປີດຜ່ານ HTTPS ຫຼື localhost.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById('copyCodeBtn').addEventListener('click', async () => {
+      const status = document.getElementById('adminStatus');
+      if (!generatedCode) return;
+      try {
+        await navigator.clipboard.writeText(generatedCode);
+        status.textContent = 'ຄັດລອກລະຫັດແລ້ວ.';
+      } catch {
+        const output = document.getElementById('generatedCode');
+        output.focus();
+        output.select();
+        status.textContent = 'ຄັດລອກອັດຕະໂນມັດບໍ່ສຳເລັດ. ກົດ Ctrl+C ເພື່ອຄັດລອກ.';
+      }
+    });
+  </script>
+</body>
+</html>
