@@ -413,11 +413,10 @@
       <!-- Input Box -->
       <div class="guide-card bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100 transition">
         <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span id="inputHint">ພິມໂຕໜັງສືລາວບ່ອນນີ້...</span>
-          <div class="flex items-center gap-2">
-            <button onclick="pasteText()" class="hover:text-indigo-600 font-medium px-2 py-1 rounded hover:bg-slate-200/60 transition">ວາງ (Paste)</button>
-            <button onclick="clearText()" class="hover:text-red-600 font-medium px-2 py-1 rounded hover:bg-slate-200/60 transition">ລຶບ</button>
-          </div>
+          <input type="file" id="chatImageInput" accept="image/*" class="hidden" onchange="handleChatImageUpload(event)">
+<button onclick="document.getElementById('chatImageInput').click()" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-semibold px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 transition">
+  📷 ແປຈາກຮູບ
+</button>
         </div>
         <textarea id="inputText" rows="6" oninput="handleInputChange()" placeholder="ຕົວຢ່າງ: ສະບາຍດີ ເຈົ້າເຮັດຫຍັງຢູ່?" class="w-full p-4 text-lg resize-none focus:outline-none leading-relaxed"></textarea>
       </div>
@@ -515,6 +514,20 @@
         </ol>
       </article>
     </section>
+
+    <!-- Public Leaderboard -->
+<section class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+  <div class="flex items-center justify-between mb-4">
+    <div>
+      <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">🏆 ອັນດັບນັກແປສູງສຸດ (Top 10)</h2>
+      <p class="text-xs text-slate-500 mt-0.5">ແປ 1 ຄັ້ງ = +1 ແຕ້ມ (ລ໋ອກອິນ Google ເພື່ອສະສົມແຕ້ມຂຶ້ນ Top 1)</p>
+    </div>
+    <span id="myRankBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800">ແຕ້ມຂອງເຈົ້າ: 0</span>
+  </div>
+  <div id="leaderboardList" class="divide-y divide-slate-100 text-sm">
+    <p class="py-4 text-center text-slate-400 text-xs">ກຳລັງໂຫຼດອັນດັບ...</p>
+  </div>
+</section>
 
   </main>
 
@@ -904,10 +917,10 @@
         words: [
           { lao: 'ຂ້ອຍ', roman: 'khoi', note: 'ໝາຍເຖິງຜູ້ເວົ້າ' },
           { lao: 'ເຈົ້າ', roman: 'jao', note: 'ໝາຍເຖິງຄູ່ສົນທະນາ' },
-          { lao: 'ຂ້ອຍຮັກເຈົ້າ', roman: 'khoi huk jao', note: 'ຂ້ອຍ + ຮັກ + ເຈົ້າ' }
+          { lao: 'ຂ້ອຍຮັກເຈົ້າ', roman: 'khoi hux jao', note: 'ຂ້ອຍ + ຮັກ + ເຈົ້າ' }
         ],
         prompt: 'ຂ້ອຍຮັກເຈົ້າ',
-        answer: 'khoi huk jao'
+        answer: 'khoi hux jao'
       },
       {
         id: 'course-conversation',
@@ -935,11 +948,13 @@
     let gameWordIndex = 0;
 
     const commonWords = [
-      { lao: 'ສະບາຍດີ', chat: 'sabaidi', moh: 'sabaidi' },
+      { lao: 'ສະບາຍດີ', chat: 'sabaiyd', moh: 'sabaiyd' },
       { lao: 'ຂອບໃຈຫຼາຍໆ', chat: 'khrp jai laiy2', moh: 'khrp jai laiy2' },
       { lao: 'ຂອບໃຈ', chat: 'khrp jai', moh: 'khrp jai' },
       { lao: 'ເຮັດຫຍັງຢູ່', chat: 'h y u', moh: 'het nyang you' },
       { lao: 'ຂ້ອຍ', chat: 'khoi', moh: 'khoi' },
+      { lao: 'ການ', chat: 'karn', moh: 'karn' },
+      { lao: 'ພວກ', chat: 'phuak', moh: 'phuak' },
       { lao: 'ເຈົ້າ', chat: 'jao', moh: 'jao' },
       { lao: 'ເຮັດ', chat: 'h', moh: 'het' },
       { lao: 'ຫຍັງ', chat: 'yh', moh: 'yh' },
@@ -1008,7 +1023,7 @@
       { lao: 'ຂ້າພະເຈົ້າ', chat: 'kha pha jao', moh: 'kha pha chao' },
       { lao: 'ເຮົາ', chat: 'hao', moh: 'hao' },
       { lao: 'ພວກເຮົາ', chat: 'phuak hao', moh: 'phuak hao' },
-      { lao: 'ພວກເຈົ້າ', chat: 'phuak jao', moh: 'phuak chao' },
+      { lao: 'ພວກເຈົ້າ', chat: 'phuak jao', moh: 'phuak ່ao' },
       { lao: 'ພວກເຂົາ', chat: 'phuak kh', moh: 'phuak khao' },
       { lao: 'ທ່ານ', chat: 'than', moh: 'than' },
       { lao: 'ນາງ', chat: 'nang', moh: 'nang' },
@@ -1257,31 +1272,31 @@
       'br': 'ບໍ່', 'bor': 'ບໍ່', 'bo': 'ບໍ່', 'b': 'ບໍ່',
       'wah': 'ຫວາ', 'wa': 'ຫວາ', 'hv': 'ຫວາ', 'hva': 'ຫວາ',
       'lah': 'ລະ', 'la': 'ລະ', 'l': 'ລະ', 'laew': 'ແລ້ວ', 'leo': 'ແລ້ວ',
-      'sbd': 'ສະບາຍດີ', 'sabaiyd': 'ສະບາຍດີ',
+      'sbd': 'ສະບາຍດີ', 'sabaiyd': 'ສະບາຍດີ','sa baiy d': 'ສະບາຍດີ',
       'khj': 'ຂອບໃຈ', 'khrp jai': 'ຂອບໃຈ',
       'kh': 'ເຂົາ', 'khoi': 'ຂ້ອຍ', 'k': 'ຂ້ອຍ',
       'j': 'ຈ', 'jao': 'ເຈົ້າ', 'chao': 'ເຈົ້າ',
       'pai': 'ໄປ', 'p': 'ປ', 'ma': 'ມາ', 'm': 'ມ',
-      'kin': 'ກິນ', 'khao': 'ເຂົ້າ', 'num': 'ນ້ຳ', 'nam': 'ນ້ຳ',
+      'kin': 'ກິນ', 'khao': 'ເຂົ້າ', 'num': 'ນ້ຳ', 'nam': 'ນຳ',
       'dai': 'ໄດ້', 'd': 'ດີ', 'dee': 'ດີ', 'di': 'ດິ', 'dy': 'ດີ', 'ngam': 'ງາມ', 'ng': 'ງາມ',
-      'kor': 'ກໍ', 'ka': 'ກະ', 'der': 'ເດີ້', 'nc': 'ເນາະ', 'nc': 'ເນາະ',
+      'kor': 'ກໍ', 'ka': 'ກະ', 'dr': 'ເດີ້', 'nc': 'ເນາະ', 
       'ni': 'ນິ', 'nee': 'ນີ້', 'nun': 'ນັ້ນ', 'nan': 'ນານ', 'n': 'ນ', 'nrn': 'ນອນ', 'non': 'ນົນ',
       'sai': 'ໃສ', 'phai': 'ໃຜ', 'mue': 'ມື້', 'niam': 'ຍາມ',
       'kid': 'ຄິດ', 'khit': 'ຄິດ', 'kx': 'ຄິດ',
-      'norn': 'ນອນ', 'non': 'ນົນ', 'viak': 'ວຽກ', 'vk': 'ວຽກ',
+      'nrn': 'ນອນ', 'non': 'ນົນ', 'vk': 'ວຽກ', 
       'doi': 'ໂດຍ', 'doy': 'ດອຍ', 'ok': 'ໂອເຄ', 'yh': 'ຫຍັງ',
       'jai': 'ໃຈ', 'jy': 'ໃຈ', 'khm': 'ຄຳ', 'khum': 'ຄຳ',
       'phm': 'ຜົມ', 'saow': 'ສາວ', 'baow': 'ບ່າວ', 'aiy': 'ອ້າຍ', 'nong': 'ນ້ອງ','nrng': 'ນ້ອງ',
       'fan': 'ແຟນ', 'thy': 'ທີ່', 'thi': 'ທີ່', 'soud': 'ສຸດ', 'sud': 'ສຸດ',
-      'nh': 'ໃນ', 'nai': 'ໃນ', 'ny': 'ໃນ', 'khup': 'ຄັບ', 'khub': 'ຄັບ',
+      'nh': 'ໃນ', 'nai': 'ໃນ', 'khup': 'ຄັບ', 'khub': 'ຄັບ',
       'pen': 'ເປັນ', 'mi': 'ມີ', 'yark': 'ຢາກ', 'khao': 'ເຂົ້າ',
       'kh': 'ເຂົາ', 'bc': 'ເບາະ', 'mg': 'ມຶງ', 'lei': 'ເລີຍ',
       'lerk': 'ເລີກ', 'nc': 'ເນາະ', 'ph': 'ເພິ່ນ',
       'thy soud': 'ທີ່ສຸດ',
       'thii': 'ທີ່', 'sut': 'ສຸດ', 'naii': 'ໃນ', 'khap': 'ຄັບ',
       'faen': 'ແຟນ', 'hak': 'ຮັກ', 'khon': 'ຄົນ', 'na hak': 'ໜ້າຮັກ',
-      'yang': 'ຫຍັງ', 'het': 'ເຮັດ', 'leo': 'ແລ້ວ', 'lw': 'ແລ້ວ',
-      'kan': 'ກັນ', 'tham': 'ຖາມ', 'top': 'ຕອບ', 'boeng': 'ເບິ່ງ','bg': 'ເບິ່ງ',
+      'yh': 'ຫຍັງ', 'h': 'ເຮັດ', 'lw': 'ແລ້ວ', 
+      'kan': 'ກັນ', 'tham': 'ຖາມ', 'top': 'ຕອບ', 'bg': 'ເບິ່ງ',
       'fang': 'ຟັງ', 'vao': 'ເວົ້າ', 'phim': 'ພິມ', 'khian': 'ຂຽນ',
       'hu': 'ຮູ້', 'jue': 'ຈື່', 'lor tha': 'ລໍຖ້າ', 'suay': 'ສວຍ','lr tha': 'ລໍຖ້າ','zuay': 'ຊ່ວຍ',
       'loem': 'ເລີ່ມ', 'jop': 'ຈົບ', 'long': 'ລອງ', 'zue': 'ຊື້', 'sue': 'ຊື້',
@@ -1291,7 +1306,7 @@
       'mak mai': 'ໝາກໄມ້', 'ka fe': 'ກາເຟ', 'khao nom': 'ເຂົ້າໜົມ',
       'fer': 'ເຝີ', 'phet': 'ເຜັດ', 'khem': 'ເຄັມ', 'hon': 'ຮ້ອນ',
       'yen': 'ເຢັນ', 'mueang': 'ເມືອງ', 'talat': 'ຕະຫຼາດ', 'harn': 'ຮ້ານ','talart': 'ຕະຫຼາດ',
-      'h hn': 'ໂຮງຮຽນ', 'hong hian': 'ໂຮງຮຽນ',
+      'h hn': 'ໂຮງຮຽນ', 'hong hian': 'ໂຮງຮຽນ','khuam': 'ຄວາມ',
       'hong mor': 'ໂຮງໝໍ', 'thanon': 'ຖະໜົນ',
       'pathet': 'ປະເທດ', 'lao': 'ລາວ', 'thai': 'ໄທ', 'nyai': 'ໃຫຍ່',
       'noi': 'ນ້ອຍ', 'sung': 'ສູງ', 'tam': 'ຕ່ຳ', 'naow': 'ໜາວ',
@@ -1308,14 +1323,14 @@
       'jung dh': 'ຈັ່ງໃດ', 'aun dh': 'ອັນໃດ', 'tharn': 'ທ່ານ',
       'nang': 'ນາງ', 'dex noi': 'ເດັກນ້ອຍ', 'phr': 'ພໍ່', 'mae': 'ແມ່','narng': 'ນາງ',
       'euay': 'ເອື້ອຍ', 'luk': 'ລູກ', 'mu': 'ໝູ່', 'khop khua': 'ຄອບຄົວ','louk': 'ລູກ','sis': 'ເອື້ອຍ',
-      'phuak hao': 'ພວກເຮົາ', 'phuak jao': 'ພວກເຈົ້າ',
+      'phuak hao': 'ພວກເຮົາ', 'phuak jao': 'ພວກເຈົ້າ','phuak': 'ພວກ',
       'phuak khao': 'ພວກເຂົາ', 'kha pha jao': 'ຂ້າພະເຈົ້າ',
       'u sai': 'ຢູ່ໃສ', 'khid hord': 'ຄິດຮອດ', 'mue ni': 'ມື້ນີ້','u sh': 'ຢູ່ໃສ',
       'hn': 'ຮຽນ','bb': 'ແບບ','khuay': 'ຄວາຍ','jen': 'ເຈນ','zut': 'ຊັດ','hod': 'ໂຫດ','kiet': 'ກຽດ','khee kharn': 'ຂີ້ຄ້ານ','led': 'ເລດ',
       'bork': 'ບ໋ອກ', 'block': 'ບ໋ອກ', 'kork': 'ກອກ', 'nrn': 'ນອນ',
-      'hrt': 'ຮອດ', 'more': 'ໝອນ', 'sorn': 'ສອນ', 'thim': 'ຖິ້ມ',
+      'hrt': 'ຮອດ', 'more': 'ໝອນ', 'sorn': 'ສອນ', 'thim': 'ຖິ້ມ','karn': 'ການ',
       'job': 'ຈົບ', 'boun': 'ບຸນ',
-      'khoun': 'ຄຸນ', 'suk': 'ສຸກ', 'lon': 'ລົ້ນ', 'sok': 'ສົກ',
+      'khoun': 'ຄຸນ', 'suk': 'ສຸກ', 'lon': 'ລົ້ນ', 'sok': 'ສົກ','souk': 'ສຸກ',
     };
 
     const dictMap = {};
@@ -1328,13 +1343,13 @@
       'ນ': 'n', 'ບ': 'b', 'ປ': 'p', 'ຜ': 'ph',
       'ຝ': 'f', 'ພ': 'ph', 'ຟ': 'f', 'ມ': 'm',
       'ຢ': 'y', 'ຣ': 'r', 'ລ': 'l', 'ວ': 'v',
-      'ຫ': 'h', 'ອ': '', 'ຮ': 'h', 'ໜ': 'n', 'ໝ': 'm',
+      'ຫ': 'h', 'ອ': 'o', 'ຮ': 'h', 'ໜ': 'n', 'ໝ': 'm',
       'ຫງ': 'ng', 'ຫຍ': 'ny', 'ຫຼ': 'l', 'ຫວ': 'w',
       'ກວ': 'kw', 'ຂວ': 'khw', 'ຄວ': 'khw',
     };
 
-    const finalMapChat = { 'ກ': 'k', 'ດ': 'd', 'ບ': 'b', 'ງ': 'ng', 'ນ': 'n', 'ມ': 'm', 'ຍ': 'y', 'ວ': 'w' };
-    const finalMapMoh  = { 'ກ': 'k', 'ດ': 't', 'ບ': 'p', 'ງ': 'ng', 'ນ': 'n', 'ມ': 'm', 'ຍ': 'i', 'ວ': 'o' };
+    const finalMapChat = { 'ກ': 'k', 'ດ': 'd', 'ບ': 'b', 'ງ': 'ng', 'ນ': 'n', 'ມ': 'm', 'ຍ': 'y', 'ວ': 'v' };
+    const finalMapMoh  = { 'ກ': 'k', 'ດ': 'd', 'ບ': 'b', 'ງ': 'ng', 'ນ': 'n', 'ມ': 'm', 'ຍ': 'y', 'ວ': 'v' };
 
     function transliterateWord(word) {
       if (/\s/.test(word)) {
@@ -1481,7 +1496,7 @@
       { lao: 'ສົກ', chat: 'sok', moh: 'sok' },
       { lao: 'ບຸນ', chat: 'boun', moh: 'boun' },
       { lao: 'ຄຸນ', chat: 'khoun', moh: 'khoun' },
-      { lao: 'ສຸກ', chat: 'suk', moh: 'suk' }
+      { lao: 'ສຸກ', chat: 'souk', moh: 'souk' }
     ];
     for (const entry of preciseVocabularyEntries) {
       const existingIndex = commonWords.findIndex(word => word.lao === entry.lao);
@@ -1882,19 +1897,19 @@
           'ໃຊ້ Chat ຟຣີຄົບ 15 ຄັ້ງແລ້ວມື້ນີ້ · ລອງໃໝ່ມື້ອື່ນ ຫຼືອັບເກຣດ Pro.';
       }
     }
-
-    function reserveUse() {
-      if (!firebaseAuthReady) {
-        document.getElementById('aiAssistStatus').textContent = 'ກຳລັງກວດສະຖານະ Firebase Authentication...';
-        return null;
-      }
+     function reserveUse() {
       checkProExpiry();
       if (styleMode === 'moh' && !proExpiresOn) {
         openProModal();
         return null;
       }
       const translationStorageKey = getTranslationStorageKey();
-      if (proExpiresOn) return { counted: false, translationStorageKey };
+      if (proExpiresOn) {
+    const proCount = (parseInt(localStorage.getItem('pro_usage_count') || '0', 10)) + 1;
+    localStorage.setItem('pro_usage_count', String(proCount));
+    document.getElementById('quotaLabel').textContent = `ໃຊ້ແລ້ວ ${proCount} ຄັ້ງ (Pro ບໍ່ຈຳກັດ)`;
+    return { counted: false, translationStorageKey };
+  }
 
       const used = getDailyUsage();
       if (used === null) return null;
@@ -2047,6 +2062,7 @@
         document.getElementById('aiSegmentation').textContent = payload.segmentedLao;
         document.getElementById('aiNotes').textContent = payload.notes;
         recordTranslation(reservation.translationStorageKey);
+        if (typeof window.addLeaderboardPoint === 'function') window.addLeaderboardPoint();
         details.classList.remove('hidden');
         status.textContent = 'AI ແປສຳເລັດແລ້ວ';
       } catch (error) {
@@ -2886,6 +2902,91 @@
     nextQuizQuestion();
     renderGameBest();
     restoreSnowSetting();
+    async function handleChatImageUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+
+  checkProExpiry();
+  const freeImgUsed = localStorage.getItem('free_image_ocr_used') === '1';
+  if (!proExpiresOn && freeImgUsed) {
+    document.getElementById('aiAssistStatus').textContent = 'ສາຍຟຣີໃຊ້ແປຮູບຄົບ 1 ຄັ້ງແລ້ວ! ອັບເກຣດ Pro ເພື່ອໃຊ້ບໍ່ຈຳກັດ.';
+    openPromoModal();
+    return;
+  }
+
+  const button = document.getElementById('aiAssistBtn');
+  const status = document.getElementById('aiAssistStatus');
+  const details = document.getElementById('aiAssistDetails');
+  button.disabled = true;
+  status.textContent = 'ກຳລັງອ່ານຂໍ້ຄວາມຈາກຮູບແຊັດ...';
+  details.classList.add('hidden');
+
+  try {
+    const compressedBase64 = await compressImageToBase64(file, 1100, 0.82);
+    const response = await fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        direction: 'karaoke-to-lao',
+        style: 'chat',
+        imageBase64: compressedBase64,
+        mimeType: 'image/jpeg'
+      })
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || 'ບໍ່ສາມາດອ່ານຮູບພາບໄດ້ໃນຂະນະນີ້.');
+
+    if (!proExpiresOn) {
+      localStorage.setItem('free_image_ocr_used', '1');
+    } else {
+      const proCount = (parseInt(localStorage.getItem('pro_usage_count') || '0', 10)) + 1;
+      localStorage.setItem('pro_usage_count', String(proCount));
+      document.getElementById('quotaLabel').textContent = `ໃຊ້ແລ້ວ ${proCount} ຄັ້ງ (Pro ບໍ່ຈຳກັດ)`;
+    }
+
+    document.getElementById('inputText').value = payload.segmentedLao || '[ຮູບພາບແຊັດ]';
+    document.getElementById('outputText').textContent = payload.result;
+    document.getElementById('aiMeaning').textContent = payload.meaning;
+    document.getElementById('aiSegmentation').textContent = payload.segmentedLao;
+    document.getElementById('aiNotes').textContent = payload.notes;
+    details.classList.remove('hidden');
+    status.textContent = proExpiresOn ? 'ແປຈາກຮູບສຳເລັດແລ້ວ!' : 'ແປຈາກຮູບສຳເລັດແລ້ວ! (ໃຊ້ສິດທົດລອງຟຣີ 1/1 ຄັ້ງແລ້ວ)';
+    if (typeof window.addLeaderboardPoint === 'function') window.addLeaderboardPoint();
+  } catch (err) {
+    status.textContent = err.message || 'ເກີດຂໍ້ຜິດພາດໃນການອ່ານຮູບ.';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function compressImageToBase64(file, maxWidth, quality) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        resolve(dataUrl.split(',')[1]);
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
   </script>
   <script type="module">
     try {
@@ -2907,6 +3008,67 @@
         measurementId: 'G-S0JBG6QDXY'
       };
       const firebaseApp = initializeApp(firebaseConfig);
+      const firestoreUrl = ['https:/', 'www.gstatic.com', 'firebasejs', '10.14.1', 'firebase-firestore.js'].join('/');
+const {
+  getFirestore,
+  doc,
+  setDoc,
+  increment,
+  collection,
+  query,
+  orderBy,
+  limit,
+  onSnapshot
+} = await import(firestoreUrl);
+
+const db = getFirestore(firebaseApp);
+
+window.addLeaderboardPoint = async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, 'leaderboard', user.uid), {
+      name: user.displayName || 'ຜູ້ໃຊ້ Lao AI',
+      photo: user.photoURL || '',
+      points: increment(1),
+      updatedAt: Date.now()
+    }, { merge: true });
+  } catch (e) {
+    console.warn('Leaderboard update skipped:', e.message);
+  }
+};
+
+const topQuery = query(collection(db, 'leaderboard'), orderBy('points', 'desc'), limit(10));
+onSnapshot(topQuery, (snapshot) => {
+  const listEl = document.getElementById('leaderboardList');
+  const myBadge = document.getElementById('myRankBadge');
+  if (!listEl) return;
+  if (snapshot.empty) {
+    listEl.innerHTML = '<p class="py-4 text-center text-slate-400 text-xs">ຍັງບໍ່ມີຄະແນນ ລ໋ອກອິນແລ້ວແປເພື່ອເປັນ Top 1 ຄົນທຳອິດ!</p>';
+    return;
+  }
+  let html = '';
+  let rank = 1;
+  snapshot.forEach((docSnap) => {
+    const d = docSnap.data();
+    if (auth.currentUser && docSnap.id === auth.currentUser.uid && myBadge) {
+      myBadge.textContent = `ອັນດັບ #${rank} • ແຕ້ມຂອງເຈົ້າ: ${d.points || 0}`;
+    }
+    const medal = rank === 1 ? '👑 #1' : rank === 2 ? '🥈 #2' : rank === 3 ? '🥉 #3' : `#${rank}`;
+    const avatar = d.photo ? `<img src="${d.photo}" class="w-7 h-7 rounded-full object-cover">` : `<div class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">${(d.name || 'U')[0]}</div>`;
+    html += `
+      <div class="py-2.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="font-bold text-xs w-11 ${rank === 1 ? 'text-amber-500' : 'text-slate-500'}">${medal}</span>
+          ${avatar}
+          <span class="font-medium text-slate-800 truncate max-w-[160px] sm:max-w-xs">${d.name || 'ຜູ້ໃຊ້'}</span>
+        </div>
+        <span class="font-bold text-indigo-600 text-xs bg-indigo-50 px-2.5 py-1 rounded-full">${d.points || 0} ແຕ້ມ</span>
+      </div>`;
+    rank++;
+  });
+  listEl.innerHTML = html;
+});
       const auth = getAuth(firebaseApp);
       const googleProvider = new GoogleAuthProvider();
       googleProvider.setCustomParameters({ prompt: 'select_account' });
