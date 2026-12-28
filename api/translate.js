@@ -84,7 +84,7 @@ module.exports = async function handler(req, res) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    const endpoint = ['https:/', 'https://googleapis.com', 'v1beta', 'models', 'gemini-3.5-flash-lite:generateContent'].join('/');
+  const endpoint = ['https:/','generativelanguage.' + 'googleapis.com','v1beta', 'models', 'gemini-3.5-flash-lite:generateContent'].join('/'); )
     const geminiResponse = await fetch(
       endpoint,
       {
